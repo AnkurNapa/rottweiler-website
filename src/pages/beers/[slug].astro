@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AgeGate from '../../components/AgeGate.astro';
 import Can from '../../components/Can.astro';
 import Glass from '../../components/Glass.astro';
+import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
 import beers from '../../data/beers.json';
 import { asset, pourLink } from '../../data/site.js';
@@ -27,7 +28,7 @@ const stats = [
       <a class="pnav-name" href={asset('')}><svg aria-hidden="true"><use href="#badge"/></svg>Rottweiler {b.name}</a>
       <div class="pnav-links">
         <a href="#overview">Overview</a><a href="#taste">Taste</a><a href="#specs">Specs</a>
-        <a class="pill" href={pourLink(`Rottweiler ${b.name}`)} target="_blank" rel="noopener">Tell me when it pours</a>
+        <a class="pill" href={pourLink(`Rottweiler ${b.name}`)} target="_blank" rel="noopener"><span class="long">Tell me when it pours</span><span class="short">Notify me</span></a>
       </div>
     </div>
   </nav>
@@ -49,6 +50,10 @@ const stats = [
         <article class="card"><p class="big-num">{b.bu}<small> BU</small></p><p><b>{b.bitterness} bitterness.</b> {b.notes.join(', ')}.</p></article>
         <article class="card"><p class="big-num small-num">{b.flag.split('.')[0]}.</p><p><b>Proof, not promises.</b> {b.proof}</p></article>
       </div>
+    </section>
+
+    <section class="p-video">
+      <div class="wrap"><VideoBlock name={b.video} label={`Rottweiler ${b.name} style beer being poured`} caption={`Best poured slowly. ${b.style}.`} /></div>
     </section>
 
     <section class="p-statement">

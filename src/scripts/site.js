@@ -122,3 +122,17 @@ if (track) {
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
   }, { passive: true });
 }
+
+// Looping videos: play only while visible, never autoplay for reduced motion, pause button for everyone.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.vblock').forEach((box) => {
+  const v = box.querySelector('video');
+  const btn = box.querySelector('.vtoggle');
+  let userPaused = still;
+  const sync = () => { box.classList.toggle('paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+  btn.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.35 }).observe(box);
+});

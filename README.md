@@ -37,3 +37,7 @@ For a custom domain such as rottweilerbrewandpub.com, add the domain under Setti
 
 - The Technical Manual is confidential, so the site only shows what would go on a label. Do not add recipes, suppliers or process steps.
 - The dog photos were generated in Canva for this site.
+
+## Video credits and licences
+
+The pour loops in `public/video/` are cut from free stock footage under the Mixkit Free License (commercial use allowed, no attribution required): clips 52410, 52413, 52414 and 8692 from mixkit.co. They were trimmed, muted and re-encoded for the web.

@@ -1,0 +1,12 @@
+---
+import { asset } from '../data/site.js';
+// Silent looping clip with a pause control. Plays only while on screen; never autoplays for reduced-motion visitors.
+const { name, label, caption = '' } = Astro.props;
+---
+<figure class="vblock">
+  <video class="vloop" muted loop playsinline preload="metadata" poster={asset(`video/${name}.jpg`)} aria-label={label}>
+    <source src={asset(`video/${name}.mp4`)} type="video/mp4" />
+  </video>
+  <button class="vtoggle" type="button" aria-label="Pause video"><span class="ico-pause" aria-hidden="true"></span><span class="ico-play" aria-hidden="true"></span></button>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

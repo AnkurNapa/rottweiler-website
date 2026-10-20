@@ -50,7 +50,8 @@
       "Smooth finish."
     ],
     "highlight": "Full and smooth, with bready malt and no harsh bite.",
-    "glass": "mug"
+    "glass": "mug",
+    "video": "pour-strong"
   },
   {
     "id": "dry",
@@ -103,7 +104,8 @@
       "Gone in a snap."
     ],
     "highlight": "Light body and a bitterness that snaps off fast.",
-    "glass": "pilsner"
+    "glass": "pilsner",
+    "video": "pour-dry"
   },
   {
     "id": "ipa",
@@ -156,7 +158,8 @@
       "Firm bite."
     ],
     "highlight": "Citrus, tropical fruit and resin, then a clean bitter finish.",
-    "glass": "tulip"
+    "glass": "tulip",
+    "video": "pour-ipa"
   },
   {
     "id": "wit",
@@ -210,6 +213,7 @@
       "Easy does it."
     ],
     "highlight": "Coriander and orange peel with a dense white head.",
-    "glass": "tumbler"
+    "glass": "tumbler",
+    "video": "pour-wit"
   }
 ]
