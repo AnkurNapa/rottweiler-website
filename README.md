@@ -40,4 +40,4 @@ For a custom domain such as rottweilerbrewandpub.com, add the domain under Setti
 
 ## Video credits and licences
 
-The pour loops in `public/video/` are cut from free stock footage under the Mixkit Free License (commercial use allowed, no attribution required): clips 52410, 52413, 52414 and 8692 from mixkit.co. They were trimmed, muted and re-encoded for the web.
+The pour loops in `public/video/` are cut from Mixkit clips 52410, 52413, 52414 and 8692 (mixkit.co). Each clip page offers it free for commercial or personal use under the Mixkit Stock Video Free License. Read the full licence at mixkit.co/license before launch to confirm the credit terms. The clips were trimmed, muted and re-encoded for the web.
