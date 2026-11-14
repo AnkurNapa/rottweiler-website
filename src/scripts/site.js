@@ -60,6 +60,15 @@ const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { threshold: 0.25 });
 document.querySelectorAll('.beer, .p-taste').forEach((el) => seen.observe(el));
 
+// Sections rise and settle as they scroll in, the Apple way. Reduced motion skips it.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  root.classList.add('reveal-on');
+  const rise = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); rise.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('main > section').forEach((el) => rise.observe(el));
+}
+
 // The nav marks the section in view.
 const links = [...document.querySelectorAll('nav.top ul a[href^="#"]')];
 const spy = new IntersectionObserver((entries) => entries.forEach((e) => {

@@ -1,0 +1,90 @@
+/* Apple design language on the black and white theme (14 Nov 2026).
+   Same colours as global.css. This file adds the Apple navigation, rounded tiles, pills,
+   section labels, hover lift and scroll reveal. Delete it to go back. */
+:root { --ease: cubic-bezier(.25, .1, .25, 1) }
+body { margin: 0 }
+
+/* bar: Apple dark glass */
+nav.top { background: rgba(22, 22, 23, .8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255, 255, 255, .08) }
+nav.top ul a { color: rgba(245, 245, 247, .8); font-weight: 400; transition: color .2s }
+nav.top ul a:hover, nav.top ul a[aria-current="true"] { color: #fff; box-shadow: none }
+
+/* desktop flyout panels, after apple.com: full width under the bar, big links first, page dimmed behind */
+@media (min-width: 881px) {
+  nav.top .nav-dd { position: static }
+  .dd-panel { position: absolute; top: 100%; left: 0; right: 0; background: #161617; border-bottom: 1px solid rgba(255, 255, 255, .08);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .25s var(--ease) .2s, transform .25s var(--ease) .2s, visibility 0s .45s }
+  .dd-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px }
+  .dd-panel::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; pointer-events: none;
+    background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px) }
+  .nav-dd:hover .dd-panel, .nav-dd:focus-within .dd-panel { visibility: visible; opacity: 1; transform: none; transition-delay: .12s, .12s, 0s }
+  nav.top .dd-in { display: grid; align-items: start; justify-content: stretch; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: 40px 56px }
+  .dd-k { margin: 0 0 14px; font-size: 12px; color: #86868b; font-weight: 400 }
+  .dd-big, .dd-col { display: grid; align-content: start; gap: 8px }
+  nav.top .dd-big a { color: #f5f5f7; font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; display: block }
+  nav.top .dd-big a small { margin-left: 10px; white-space: nowrap; font-size: 12px; font-weight: 400; color: #86868b; letter-spacing: 0 }
+  nav.top .dd-col a { color: #d2d2d7; font-size: 13px; font-weight: 600; padding-block: 3px }
+  nav.top .dd-big a:hover, nav.top .dd-col a:hover { color: #fff }
+  .dd-in a { opacity: 0; transform: translateY(-4px); transition: opacity .3s var(--ease), transform .3s var(--ease), color .2s }
+  .nav-dd:hover .dd-in a, .nav-dd:focus-within .dd-in a { opacity: 1; transform: none; transition-delay: .15s }
+  .nav-dd:hover .dd-col a, .nav-dd:focus-within .dd-col a { transition-delay: .22s }
+}
+@media (max-width: 880px) { .dd-panel { display: none } }
+
+/* phone: two line icon that turns into a cross, full screen menu with big links */
+.menu summary { display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 50% }
+.burger, .burger::before { display: block; width: 18px; height: 1.5px; background: #f5f5f7; border-radius: 1px; transition: transform .3s var(--ease) }
+.burger { position: relative; transform: translateY(-3px) }
+.burger::before { content: ""; position: absolute; top: 6px }
+.menu[open] .burger { transform: translateY(0) rotate(45deg) }
+.menu[open] .burger::before { transform: translateY(-6px) rotate(-90deg) }
+@media (max-width: 880px) {
+  html:has(.menu[open]) { overflow: hidden }
+  .menu[open] > div { position: fixed; top: calc(48px + env(safe-area-inset-top, 0px)); left: 0; right: 0; bottom: 0; min-width: 0; align-content: start;
+    padding: 20px max(28px, env(safe-area-inset-left, 0px)) 40px; gap: 4px; border: 0; border-radius: 0; background: rgba(10, 10, 10, .97);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); animation: menu-in .3s var(--ease) both }
+  .menu[open] > div a { min-height: 0; padding: 8px 0; border: 0 !important; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: #f5f5f7; animation: menu-in .4s var(--ease) both }
+  .menu[open] > div a:nth-child(n+3) { animation-delay: .04s }
+  .menu[open] > div a:nth-child(n+6) { animation-delay: .08s }
+  .menu[open] > div a:last-child { margin-top: 16px; font-size: 17px; font-weight: 500; color: #0a0a0a; background: #f5f5f7; border-radius: 980px; justify-self: start; padding: 12px 22px }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) } }
+
+/* section labels: a short bar above, as on Craft Beer School */
+.sec .eyebrow::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--cream); margin-bottom: 14px }
+.eyebrow.rule { display: block }
+
+/* tiles and pills */
+.pic, .story figure img, .guard figure img, .founder img { border-radius: 28px; overflow: hidden }
+.story figure::before { display: none }
+.guard figure img { border: 0 }
+.pic .persona span { border-radius: 980px; padding: 7px 12px }
+.seal { border: 0; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px) }
+.specs { border: 0; background: var(--ink-2); border-radius: 18px; overflow: hidden }
+.notes li, .opts span { border-radius: 980px }
+.row, .match-card, .chart, .join, .quiz fieldset { border-radius: 22px }
+.row { border: 0; background: var(--ink-2) }
+.row button { border-radius: 980px }
+.join { border: 0; overflow: hidden }
+.gate .box { border: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8) }
+.gate input, .gate select { border-radius: 12px }
+.j-lead.wrap { padding-inline: 0 }
+
+/* touch and hover feel */
+.btn, .pill { transition: transform .3s var(--ease), background .25s, color .25s, opacity .25s }
+.btn:active, .pill:active { transform: scale(.97) }
+.match-card, .j-card, .j-lead, .p-others a, .swipe-card { transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .3s }
+.match-card:hover, .j-card:hover, .j-lead:hover, .p-others a:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .9) }
+
+/* scroll reveal: sections rise and settle, only once the script has marked the page */
+.reveal-on main > section:not(.hero, .p-hero) > .wrap { opacity: 0; transform: translateY(40px) scale(.985); transition: opacity 1s var(--ease), transform 1s var(--ease) }
+.reveal-on main > section.seen > .wrap { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on main > section:not(.hero, .p-hero) > .wrap { opacity: 1; transform: none; transition: none }
+  .dd-panel, .dd-in a, .burger, .burger::before, .menu[open] > div, .menu[open] > div a { transition: none !important; animation: none !important }
+  .match-card:hover, .j-card:hover, .j-lead:hover, .p-others a:hover, .btn:active, .pill:active { transform: none }
+}
+
+/* the bar's blur would trap the full screen menu inside it, so it switches off while the menu is open */
+@media (max-width: 880px) { nav.top:has(.menu[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0a0a0a } }

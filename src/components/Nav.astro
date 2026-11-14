@@ -1,16 +1,62 @@
 ---
+import { getCollection } from 'astro:content';
+import beers from '../data/beers.json';
 import { asset, sections } from '../data/site.js';
+
+// Two menu items open an Apple style panel: The pack and Journal. The rest are plain links.
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+const panels = {
+  pack: {
+    big: beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` })),
+    cols: [
+      { head: 'Find your beer', links: [['#finder', 'Pick your dog'], ['#taste', 'Taste map'], ['#pack', 'Meet all four']] },
+      { head: 'For the trade', links: [['#trade', 'Work with us'], [asset('trade-sheet/'), 'Trade sheet']] },
+    ],
+  },
+};
 ---
 <nav class="top" aria-label="Main navigation">
   <div class="wrap">
     <a class="lockup" href="#top"><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b><small>Brew and Pub</small></span></a>
     <ul>
-      {sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
-      <li><a href={asset('blog/')}>Journal</a></li>
+      {sections.map((s) => s.id === 'pack' ? (
+        <li class="nav-dd">
+          <a href="#pack">{s.label}</a>
+          <div class="dd-panel">
+            <div class="wrap dd-in">
+              <div class="dd-big">
+                <p class="dd-k">Explore the pack</p>
+                {panels.pack.big.map((l) => <a href={l.href}>{l.label}<small>{l.note}</small></a>)}
+              </div>
+              {panels.pack.cols.map((c) => (
+                <div class="dd-col">
+                  <p class="dd-k">{c.head}</p>
+                  {c.links.map(([href, label]) => <a href={href}>{label}</a>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </li>
+      ) : <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+      <li class="nav-dd">
+        <a href={asset('blog/')}>Journal</a>
+        <div class="dd-panel">
+          <div class="wrap dd-in">
+            <div class="dd-big">
+              <p class="dd-k">Latest stories</p>
+              {posts.map((p) => <a href={asset(`blog/${p.id}/`)}>{p.data.title}<small>{p.data.category}</small></a>)}
+            </div>
+            <div class="dd-col">
+              <p class="dd-k">Journal</p>
+              <a href={asset('blog/')}>All stories</a>
+            </div>
+          </div>
+        </div>
+      </li>
     </ul>
     <a class="nav-join" href="#find">Join the pack</a>
     <details class="menu" id="menu">
-      <summary>Menu</summary>
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
       <div>
         {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
         <a href={asset('blog/')}>Journal</a>
