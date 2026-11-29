@@ -33,6 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:image:height" content="944">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml">
+    <link rel="sitemap" href={asset('sitemap-index.xml')}>
     {gate && (
       <script is:inline>
         // Hide the age gate before first paint for visitors who passed it in the last 30 days.
