@@ -6,7 +6,8 @@ import Glass from '../../components/Glass.astro';
 import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
 import beers from '../../data/beers.json';
-import { asset, pourLink } from '../../data/site.js';
+import { asset } from '../../data/site.js';
+import Cta from '../../components/Cta.astro';
 
 export function getStaticPaths() {
   return beers.map((beer) => ({ params: { slug: beer.slug }, props: { beer } }));
@@ -28,7 +29,7 @@ const stats = [
       <a class="pnav-name" href={asset('')}><svg aria-hidden="true"><use href="#badge"/></svg>Rottweiler {b.name}</a>
       <div class="pnav-links">
         <a href="#overview">Overview</a><a href="#taste">Taste</a><a href="#specs">Specs</a>
-        <a class="pill" href={pourLink(`Rottweiler ${b.name}`)} target="_blank" rel="noopener"><span class="long">Tell me when it pours</span><span class="short">Notify me</span></a>
+        <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pill"><span class="long">Tell me when it pours</span><span class="short">Notify me</span></Cta>
       </div>
     </div>
   </nav>
@@ -38,7 +39,7 @@ const stats = [
       <h1>Rottweiler {b.name}</h1>
       <p class="p-tag"><span>{b.tagline[0]}</span> <span class="grad">{b.tagline[1]}</span></p>
       <div class="p-can"><Can beer={b} /></div>
-      <a class="pill big" href={pourLink(`Rottweiler ${b.name}`)} target="_blank" rel="noopener">Tell me when it pours</a>
+      <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pill big" />
       <p class="p-note">Launching soon in Pune · {b.formats.join(' · ')}</p>
     </section>
 

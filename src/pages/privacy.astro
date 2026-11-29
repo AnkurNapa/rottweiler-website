@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact } from '../data/site.js';
+import { asset, contact } from '../data/site.js';
 // Draft for counsel to confirm against the Digital Personal Data Protection Act before launch.
 ---
 <Base title="Privacy notice · Rottweiler Brew and Pub" description="How Rottweiler Brew and Pub handles your details." gate={false}>
   <main class="doc light">
     <div class="wrap">
-      <a class="back" href="../">&larr; Back to the site</a>
+      <a class="back" href={asset('')}>&larr; Back to the site</a>
       <h1>Privacy notice</h1>
       <p>This notice explains what we collect when you contact us or join our WhatsApp list. It also explains what we do with it.</p>
       <h2>What we collect</h2>

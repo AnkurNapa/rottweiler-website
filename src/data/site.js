@@ -26,3 +26,14 @@ export const joinLink = wa('Hi Rottweiler, please add me to the pack for launch 
 export const localLink = wa('Hi Rottweiler, I would love to drink you at my local: ');
 export const tradeLink = wa('Hi Rottweiler, I run a bar, store or canteen and would like your trade sheet and terms.');
 export const pourLink = (name) => wa(`Hi Rottweiler, tell me when ${name} pours near me.`);
+
+// Every call to action on the site, in one place. Components render these through Cta.astro,
+// which tags each link with data-cta so analytics logs one cta_click event per key.
+// Change a label or link here and every button that uses it updates.
+export const ctas = {
+  join: { label: 'Join on WhatsApp', href: joinLink },
+  local: { label: 'Tell us your local', href: localLink },
+  trade: { label: 'Message our trade team', href: tradeLink },
+  tradeSheet: { label: 'View the trade sheet', href: asset('trade-sheet/') },
+  pour: { label: 'Tell me when it pours', href: pourLink },
+};

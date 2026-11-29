@@ -34,12 +34,15 @@ import { gaId, asset } from '../data/site.js';
         else if (choice !== 'no') box.hidden = false;
         document.getElementById('consent-yes').addEventListener('click', function () { save('yes'); });
         document.getElementById('consent-no').addEventListener('click', function () { save('no'); });
-        // Key actions become events: joins, pour alerts, trade enquiries, shares and quiz results.
+        // Key actions become events. Every call to action logs cta_click with its name from the ctas list
+        // in src/data/site.js, so reports hold steady when button wording changes.
         document.addEventListener('click', function (e) {
           var a = e.target.closest('a, button');
           if (!a || !window.gtag) return;
           var h = a.getAttribute('href') || '';
-          if (h.indexOf('wa.me') > -1) gtag('event', 'whatsapp_click', { label: a.textContent.trim() });
+          var cta = a.getAttribute('data-cta');
+          if (cta) gtag('event', 'cta_click', { cta: cta, page_path: location.pathname });
+          else if (h.indexOf('wa.me') > -1) gtag('event', 'whatsapp_click', { label: a.textContent.trim() });
           else if (h.indexOf('/beers/') > -1) gtag('event', 'beer_page_click', { label: a.textContent.trim() });
           else if (a.classList.contains('share')) gtag('event', 'share_dog');
         });

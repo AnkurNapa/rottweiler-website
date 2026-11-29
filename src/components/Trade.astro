@@ -1,5 +1,6 @@
 ---
-import { contact, tradeLink } from '../data/site.js';
+import { contact } from '../data/site.js';
+import Cta from './Cta.astro';
 ---
 <section class="sec trade" id="trade" aria-labelledby="trade-h">
   <div class="wrap">
@@ -13,8 +14,8 @@ import { contact, tradeLink } from '../data/site.js';
         <li><b>Agree your first order</b><span>We plan delivery around how you store and serve.</span></li>
       </ol>
       <div class="btns">
-        <a class="btn solid" href={tradeLink} target="_blank" rel="noopener">Message our trade team <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="trade-sheet/">View the trade sheet</a>
+        <Cta name="trade" arrow />
+        <Cta name="tradeSheet" class="btn ghost" />
       </div>
     </div>
     <div class="rows">

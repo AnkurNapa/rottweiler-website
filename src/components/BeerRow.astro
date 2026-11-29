@@ -1,5 +1,6 @@
 ---
-import { asset, pourLink } from '../data/site.js';
+import { asset } from '../data/site.js';
+import Cta from './Cta.astro';
 import Glass from './Glass.astro';
 
 const { beer: b } = Astro.props;
@@ -39,7 +40,7 @@ const band = `--c:${b.colour};--ink:${t.surface};--ink-2:${t.surface2};--cream:$
       <div class="flag">{b.proof}</div>
       <div class="row-links">
         <a class="pill" href={asset(`beers/${b.slug}/`)}>Explore {b.name}</a>
-        <a class="pour" href={pourLink(`Rottweiler ${b.name}`)} target="_blank" rel="noopener">Tell me when it pours <span aria-hidden="true">&rarr;</span></a>
+        <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pour" arrow />
       </div>
     </div>
   </div>

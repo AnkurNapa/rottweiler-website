@@ -1,0 +1,14 @@
+---
+// One call to action from the ctas list in src/data/site.js.
+// Usage: <Cta name="join" /> or <Cta name="pour" beer="Rottweiler IPA" class="pill" arrow />.
+// A slot replaces the default label when a button needs special markup.
+import { ctas } from '../data/site.js';
+
+const { name, beer, class: cls = 'btn solid', arrow = false } = Astro.props;
+const cta = ctas[name];
+if (!cta) throw new Error(`Unknown CTA "${name}". Add it to ctas in src/data/site.js.`);
+if (typeof cta.href === 'function' && !beer) throw new Error(`CTA "${name}" needs a beer prop.`);
+const href = typeof cta.href === 'function' ? cta.href(beer) : cta.href;
+const external = href.startsWith('http');
+---
+<a class={cls || undefined} href={href} data-cta={name} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><slot>{cta.label}</slot>{arrow && <> <span aria-hidden="true">&rarr;</span></>}</a>
