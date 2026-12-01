@@ -1,13 +1,13 @@
 ---
 import beers from '../data/beers.json';
-import { asset, contact } from '../data/site.js';
+import { asset } from '../data/site.js';
 const home = asset('');
 ---
 <footer>
   <div class="wrap">
     <div class="grid">
       <div>
-        <a class="lockup" href={home}><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b><small>Brew and Pub</small></span></a>
+        <a class="lockup" href={home}><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b></span></a>
         <p class="tag">Four beers with the heart of a Rottweiler. One written standard for every batch.</p>
       </div>
       <div>
@@ -27,7 +27,7 @@ const home = asset('');
     </div>
     <div class="big" aria-hidden="true">ROTTWEILER</div>
     <div class="legal">
-      <span><strong>{contact.legalName}</strong> · CIN {contact.cin}</span>
+      <span><strong>© 2026 Rottweiler</strong></span>
       <span>Drink responsibly. For adults of legal drinking age only. Do not drink and drive.</span>
     </div>
   </div>

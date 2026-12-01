@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { asset, contact } from '../data/site.js';
+import { asset } from '../data/site.js';
 // Draft for counsel to confirm against the Digital Personal Data Protection Act before launch.
 ---
-<Base title="Privacy notice · Rottweiler Brew and Pub" description="How Rottweiler Brew and Pub handles your details." gate={false}>
+<Base title="Privacy notice · Rottweiler" description="How Rottweiler handles your details." gate={false}>
   <main class="doc light">
     <div class="wrap">
       <a class="back" href={asset('')}>&larr; Back to the site</a>
@@ -20,7 +20,7 @@ import { asset, contact } from '../data/site.js';
       <h2>Your choices</h2>
       <p>You can ask to see, correct or delete what we hold about you at any time.</p>
       <h2>Contact</h2>
-      <p>Message us on WhatsApp, or write to {contact.legalName}, {contact.office}.</p>
+      <p>Message us on WhatsApp.</p>
     </div>
   </main>
 </Base>

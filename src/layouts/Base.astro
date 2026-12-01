@@ -6,7 +6,7 @@ import Analytics from '../components/Analytics.astro';
 import { asset } from '../data/site.js';
 
 const {
-  title = 'Rottweiler Brew and Pub',
+  title = 'Rottweiler',
   description = 'Four Rottweiler beers, from a soft 4.9% witbier to a 7.5% strong lager. Brewed to one written standard.',
   gate = true,
 } = Astro.props;
@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="theme-color" content="#0e0e0e">
     <link rel="canonical" href={canonical}>
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Rottweiler Brew and Pub">
+    <meta property="og:site_name" content="Rottweiler">
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonical}>
@@ -50,12 +50,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Brewery',
-      name: 'Rottweiler Brew and Pub',
-      legalName: 'Rottweiler Brew and Pub Private Limited',
+      name: 'Rottweiler',
       url: Astro.site.href,
       logo: abs('favicon.svg'),
       foundingDate: '2026',
-      address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
     })} />
   </head>
   <body>

@@ -125,6 +125,8 @@ section { scroll-margin-top: 72px }
 .rows { display: grid; gap: 12px }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 85%, transparent); min-width: 0 }
 .row div { min-width: 0 }
+.row.work { flex-wrap: wrap; row-gap: 14px }
+.row.work .v { display: block; max-width: 30em }
 .row .k { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 6px }
 .row .v { user-select: all; overflow-wrap: anywhere }
 .row button { flex: none; background: transparent; border: 1px solid var(--line); color: var(--cream); padding: 8px 14px; font: 500 12px/1 var(--mono); cursor: pointer }
@@ -405,7 +407,9 @@ footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 
 .hero-dog { position: absolute; z-index: 0; right: max(4vw, 24px); bottom: -2px; height: min(92%, 760px); width: auto; max-width: none;
   transform: scaleX(-1);
   filter: grayscale(1) contrast(1.08) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,255,255,.18));
-  animation: rise-in 1.4s cubic-bezier(.2,.7,.2,1) both }
+  animation: rise-in 1.4s cubic-bezier(.2,.7,.2,1) both;
+  /* Room for the 28px glow: Safari clips filters at the element edge, which drew a box behind the dog. */
+  box-sizing: content-box; padding: 48px; margin: -48px }
 @keyframes rise-in { from { opacity: 0; transform: scaleX(-1) translateY(40px) } }
 .hero::after { background: linear-gradient(90deg, #0a0a0a 10%, rgba(10,10,10,.55) 40%, transparent 62%), linear-gradient(0deg, #0a0a0a, transparent 22%) }
 .hero .wrap { position: relative; z-index: 2 }
@@ -429,7 +433,7 @@ footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 
   .glass .fizz, .hero-dog { animation: none }
 }
 @media (max-width: 880px) {
-  .hero-dog { right: 50%; transform: translateX(50%) scaleX(-1); height: min(78vw, 440px); bottom: auto; top: 70px; animation: none }
+  .hero-dog { right: 50%; transform: translateX(calc(50% - 48px)) scaleX(-1); height: min(78vw, 440px); bottom: auto; top: 70px; animation: none }
   .hero::after { background: linear-gradient(180deg, transparent 0, transparent min(46vw, 300px), #0a0a0a min(82vw, 520px)) }
   .hero .glow { background: radial-gradient(ellipse 70% 40% at 50% 25%, rgba(255,255,255,.10), transparent 70%) }
 }
