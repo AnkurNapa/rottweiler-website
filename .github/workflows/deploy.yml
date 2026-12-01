@@ -30,6 +30,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
+      # A rollback may only publish a dated release tag that is already part of main.
+      - if: inputs.ref != ''
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          [[ "$REF" =~ ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$ ]] || { echo "Not a release tag: $REF"; exit 1; }
+          git rev-parse -q --verify "refs/tags/$REF" >/dev/null || { echo "No such tag: $REF"; exit 1; }
+          git merge-base --is-ancestor "refs/tags/$REF" origin/main || { echo "$REF is not on main"; exit 1; }
       - uses: withastro/action@v3
   deploy:
     needs: build
