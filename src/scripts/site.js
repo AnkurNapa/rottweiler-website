@@ -1,5 +1,5 @@
 import { pickBeer } from './finder.js';
-import { checkEntry } from './gate.js';
+import { checkEntry, dobFrom } from './gate.js';
 
 const root = document.documentElement;
 
@@ -27,9 +27,15 @@ if (gate) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   }
+  // Date of birth parts: jump to the next box once a part is full.
+  form.querySelectorAll('.dob input').forEach((el, i, all) => el.addEventListener('input', () => {
+    el.value = el.value.replace(/\D/g, '');
+    if (el.value.length >= el.maxLength && all[i + 1]) all[i + 1].focus();
+  }));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const error = checkEntry(form.dob.value, form.state.value, new Date());
+    const dob = dobFrom(form.dobDay.value, form.dobMonth.value, form.dobYear.value);
+    const error = checkEntry(dob, form.state.value, new Date());
     msg.textContent = error;
     msg.hidden = !error;
     if (error) return;

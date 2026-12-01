@@ -1,0 +1,43 @@
+---
+import { asset } from '../data/site.js';
+// Photo mosaic between the pour video and the taste map. CC0 photos, credits in README.
+// Wide tiles span two columns on desktop; on phones every tile is full width.
+const shots = [
+  { f: 'dog-lawn', alt: 'A Rottweiler lying on a lawn in front of a hedge', w: 1200, h: 803, wide: true },
+  { f: 'tap-pour', alt: 'A beer being poured from a brass tap', w: 960, h: 640 },
+  { f: 'dog-autumn', alt: 'A Rottweiler standing among autumn leaves', w: 754, h: 1024, tall: true },
+  { f: 'hops', alt: 'Green hop cones on the bine', w: 1024, h: 683 },
+  { f: 'dog-portrait', alt: 'A Rottweiler looking to one side', w: 1024, h: 683 },
+  { f: 'tanks', alt: 'Steel brewing vessels', w: 1024, h: 683, wide: true },
+  { f: 'glass-dark', alt: 'A glass of amber beer against a dark background', w: 960, h: 640 },
+  { f: 'dog-smile', alt: 'A Rottweiler with an open, happy mouth', w: 1024, h: 806, wide: true },
+];
+---
+<section class="sec gallery" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <div class="eyebrow">The pack in pictures</div>
+    <h2 id="gallery-h">Dogs, hops and <em class="g">patience.</em></h2>
+    <div class="mosaic">
+      {shots.map((s) => (
+        <figure class:list={{ wide: s.wide, tall: s.tall }}>
+          <img src={asset(`img/gallery/${s.f}.jpg`)} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery h2 { margin-bottom: clamp(24px, 4vw, 44px) }
+  .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(160px, 18vw, 240px); grid-auto-flow: dense; gap: 14px }
+  .mosaic figure { margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink-2) }
+  .mosaic .wide { grid-column: span 2 }
+  .mosaic .tall { grid-row: span 2 }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease, ease) }
+  .mosaic figure:hover img { transform: scale(1.04) }
+  @media (max-width: 760px) {
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 10px }
+    .mosaic figure { border-radius: 20px }
+  }
+  @media (prefers-reduced-motion: reduce) { .mosaic img { transition: none } .mosaic figure:hover img { transform: none } }
+</style>

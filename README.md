@@ -33,10 +33,19 @@ The site appears at `https://<your-account>.github.io/<repository-name>/`. The w
 
 For a custom domain such as rottweilerbrewandpub.com, add the domain under Settings > Pages. Then remove the `BASE_PATH` line from the workflow so the site builds at the root.
 
+## Versions and rollback
+
+Every live version has a release tag named by date, such as `v2026.12.01` (a second release that day becomes `v2026.12.01.2`). The deploy workflow adds the tag after each successful push to `main`.
+
+- See the versions: `git tag` locally, or the Tags list on GitHub.
+- Put an old version back live: on GitHub open Actions > Deploy to GitHub Pages > Run workflow, type the tag and run it. Nothing in `main` changes, so the next push to `main` publishes the newest version again.
+- Undo a change for good: `git revert <commit>` and push to `main`.
+
 ## Content notes
 
 - The Technical Manual is confidential, so the site only shows what would go on a label. Do not add recipes, suppliers or process steps.
 - The dog photos were generated in Canva for this site.
+- The gallery photos in `public/img/gallery/` are CC0 (public domain, free for commercial use, no credit needed), found through Openverse: Rottweiler photos from Wikimedia Commons and rawpixel, the tap pour and glass from StockSnap, hops and tanks from Flickr. They were resized and stripped of metadata.
 
 ## Video credits and licences
 

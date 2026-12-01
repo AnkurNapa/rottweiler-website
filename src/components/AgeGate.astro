@@ -9,10 +9,14 @@ import { STATES } from '../data/states.js';
       <svg width="56" height="56" aria-hidden="true"><use href="#badge"/></svg>
       <h2 id="gate-h">The guard is on duty.</h2>
       <p id="gate-d">This site is for adults of legal drinking age. Tell us your date of birth and where you are.</p>
-      <div class="field">
-        <label for="gate-dob">Date of birth</label>
-        <input type="date" id="gate-dob" name="dob" required>
-      </div>
+      <fieldset class="field dob">
+        <legend>Date of birth</legend>
+        <div class="dob-row">
+          <label><span>Day</span><input id="gate-dob" name="dobDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" autocomplete="bday-day" required></label>
+          <label><span>Month</span><input name="dobMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" autocomplete="bday-month" required></label>
+          <label class="yr"><span>Year</span><input name="dobYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="YYYY" autocomplete="bday-year" required></label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="gate-state">State or territory</label>
         <select id="gate-state" name="state" required>

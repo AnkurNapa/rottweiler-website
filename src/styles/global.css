@@ -302,6 +302,14 @@ html.gate-open { overflow: hidden }
 .gate .field label { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold) }
 .gate input, .gate select { width: 100%; min-height: 46px; padding: 10px 12px; font: 400 16px/1.2 var(--sans); color: var(--cream); background: var(--ink); border: 1px solid var(--line) }
 .gate input:focus-visible, .gate select:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px }
+.gate fieldset.dob { margin: 0; padding: 0; border: 0; min-width: 0 }
+.gate .dob legend { padding: 0; margin-bottom: 6px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold) }
+.gate .dob-row { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 10px }
+.gate .dob-row label { display: grid; gap: 4px; min-width: 0 }
+.gate .dob-row span { font-size: 12px; color: var(--muted) }
+.gate .dob-row input { text-align: center; letter-spacing: .08em; font-variant-numeric: tabular-nums }
+.gate .dob-row input::placeholder { color: #5f5f5f }
+.gate select { -webkit-appearance: none; appearance: none; padding-right: 40px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23aeaeae' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center }
 .gate .gate-msg { color: #c1c1c1; margin: 0 }
 .gate .in { gap: 14px }
 .chips { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px }

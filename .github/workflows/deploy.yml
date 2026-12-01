@@ -3,7 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Roll back: Actions > Deploy to GitHub Pages > Run workflow, type a release tag such as v2026.12.01.
+  # Leave it empty to redeploy main. The next push to main publishes main again.
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Release tag or commit to publish (empty = main)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -21,6 +28,8 @@ jobs:
     # so astro.config.mjs falls back to site=https://rottweilerbrewandpub.com and base=/.
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
       - uses: withastro/action@v3
   deploy:
     needs: build
@@ -31,3 +40,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  tag:
+    # Every push to main that goes live gets a dated release tag, so any past version can be republished.
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base="v$(date -u +%Y.%m.%d)"; tag="$base"; n=2
+          while git ls-remote --exit-code --tags origin "$tag" >/dev/null; do tag="$base.$n"; n=$((n+1)); done
+          git tag "$tag" && git push origin "$tag"
+          echo "Released $tag" >> "$GITHUB_STEP_SUMMARY"
