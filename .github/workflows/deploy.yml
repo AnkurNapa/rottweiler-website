@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref || github.ref }}
+          ref: ${{ inputs.ref != '' && format('refs/tags/{0}', inputs.ref) || github.ref }}
           fetch-depth: 0
       # A rollback may only publish a dated release tag that is already part of main.
       - if: inputs.ref != ''
