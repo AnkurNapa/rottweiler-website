@@ -17,9 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://${{ github.repository_owner }}.github.io
-      BASE_PATH: /${{ github.event.repository.name }}
+    # Served from the custom domain rottweilerbrewandpub.com at the root,
+    # so astro.config.mjs falls back to site=https://rottweilerbrewandpub.com and base=/.
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
