@@ -1,26 +1,27 @@
 ---
 import { asset } from '../data/site.js';
 // Photo mosaic between the pour video and the taste map. CC0 photos, credits in README.
-// Wide tiles span two columns on desktop; on phones every tile is full width.
+// Each photo carries one short teaser line. Wide tiles span two columns on desktop; on phones every tile is full width.
 const shots = [
-  { f: 'dog-lawn', alt: 'A Rottweiler lying on a lawn in front of a hedge', w: 1200, h: 803, wide: true },
-  { f: 'tap-pour', alt: 'A beer being poured from a brass tap', w: 960, h: 640 },
-  { f: 'dog-autumn', alt: 'A Rottweiler standing among autumn leaves', w: 754, h: 1024, tall: true },
-  { f: 'hops', alt: 'Green hop cones on the bine', w: 1024, h: 683 },
-  { f: 'dog-portrait', alt: 'A Rottweiler looking to one side', w: 1024, h: 683 },
-  { f: 'tanks', alt: 'Steel brewing vessels', w: 1024, h: 683, wide: true },
-  { f: 'glass-dark', alt: 'A glass of amber beer against a dark background', w: 960, h: 640 },
-  { f: 'dog-smile', alt: 'A Rottweiler with an open, happy mouth', w: 1024, h: 806, wide: true },
+  { f: 'dog-lawn', line: "You already know which one is yours.", alt: 'A Rottweiler lying on a lawn in front of a hedge', w: 1200, h: 803, wide: true },
+  { f: 'tap-pour', line: "Some things are worth the wait.", alt: 'A beer being poured from a brass tap', w: 960, h: 640 },
+  { f: 'dog-autumn', line: "Built like a guard dog. Pours like a friend.", alt: 'A Rottweiler standing among autumn leaves', w: 754, h: 1024, tall: true },
+  { f: 'hops', line: "Bitter only where it counts.", alt: 'Green hop cones on the bine', w: 1024, h: 683 },
+  { f: 'dog-portrait', line: "It knows its people.", alt: 'A Rottweiler looking to one side', w: 1024, h: 683 },
+  { f: 'tanks', line: "Thirty days in the cold. At least.", alt: 'Steel brewing vessels', w: 1024, h: 683, wide: true },
+  { f: 'glass-dark', line: "One sip and you'll get it.", alt: 'A glass of amber beer against a dark background', w: 960, h: 640 },
+  { f: 'dog-smile', line: "Love Rottweilers? This is your beer.", alt: 'A Rottweiler with an open, happy mouth', w: 1024, h: 806, wide: true },
 ];
 ---
 <section class="sec gallery" aria-labelledby="gallery-h">
   <div class="wrap">
-    <div class="eyebrow">The pack in pictures</div>
-    <h2 id="gallery-h">Dogs, hops and <em class="g">patience.</em></h2>
+    <div class="eyebrow">For Rottweiler people</div>
+    <h2 id="gallery-h">Loyal to the last <em class="g">drop.</em></h2>
     <div class="mosaic">
       {shots.map((s) => (
         <figure class:list={{ wide: s.wide, tall: s.tall }}>
           <img src={asset(`img/gallery/${s.f}.jpg`)} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+          <figcaption>{s.line}</figcaption>
         </figure>
       ))}
     </div>
@@ -30,7 +31,8 @@ const shots = [
 <style>
   .gallery h2 { margin-bottom: clamp(24px, 4vw, 44px) }
   .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(160px, 18vw, 240px); grid-auto-flow: dense; gap: 14px }
-  .mosaic figure { margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink-2) }
+  .mosaic figure { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink-2) }
+  .mosaic figcaption { position: absolute; inset: auto 0 0; padding: 48px 22px 20px; font: 600 clamp(17px, 1.6vw, 22px)/1.2 var(--sans); letter-spacing: -.01em; color: var(--cream); background: linear-gradient(transparent, rgba(0, 0, 0, .78)); text-wrap: balance }
   .mosaic .wide { grid-column: span 2 }
   .mosaic .tall { grid-row: span 2 }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease, ease) }
@@ -38,6 +40,7 @@ const shots = [
   @media (max-width: 760px) {
     .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 10px }
     .mosaic figure { border-radius: 20px }
+    .mosaic figcaption { padding: 36px 14px 12px; font-size: 15px }
   }
   @media (prefers-reduced-motion: reduce) { .mosaic img { transition: none } .mosaic figure:hover img { transform: none } }
 </style>

@@ -43,7 +43,7 @@
     "colourWord": "Gold",
     "madeWith": "Water, barley malt, rice, hops, yeast",
     "proof": "Malt and rice only. At least 30 days in a cold cellar.",
-    "beer": "#e0a72e",
+    "beer": "#aaaaaa",
     "slug": "strong-lager",
     "tagline": [
       "Big dog.",
@@ -97,7 +97,7 @@
     "colourWord": "Pale straw",
     "madeWith": "Water, barley malt, rice, hops, yeast",
     "proof": "Malt and rice only. At least 36 days in the cellar, our longest rest.",
-    "beer": "#efd774",
+    "beer": "#d5d5d5",
     "slug": "dry-lager",
     "tagline": [
       "Crisp. Clean.",
@@ -151,7 +151,7 @@
     "colourWord": "Amber",
     "madeWith": "Water, barley malt, hops, yeast",
     "proof": "Never pasteurised. Kept below 6°C from tank to tap.",
-    "beer": "#c9761f",
+    "beer": "#818181",
     "slug": "ipa",
     "tagline": [
       "All hops.",
@@ -206,7 +206,7 @@
     "colourWord": "Hazy pale gold",
     "madeWith": "Water, barley malt, wheat, oats, coriander, orange peel, hops, yeast",
     "proof": "Never pasteurised. Kept below 6°C from tank to tap.",
-    "beer": "#ecd18a",
+    "beer": "#d2d2d2",
     "slug": "witbier",
     "tagline": [
       "Soft. Hazy.",
