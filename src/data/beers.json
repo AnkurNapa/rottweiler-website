@@ -16,7 +16,6 @@
       "Smooth warmth",
       "Medium dry finish"
     ],
-    "flag": "At least 30 days in the cold cellar",
     "map": [
       -60,
       -10,
@@ -31,18 +30,9 @@
       "label": "#d6d6d6",
       "accent": "#ffffff"
     },
-    "bestWithin": "9 months from packing",
-    "keep": "Store below 25°C, out of direct light",
     "occasion": "A long, slow evening with friends, or something off the grill.",
-    "formats": [
-      "650 mL bottle",
-      "Can",
-      "Keg"
-    ],
     "bitterness": "Low",
     "colourWord": "Gold",
-    "madeWith": "Water, barley malt, rice, hops, yeast",
-    "proof": "Malt and rice only. At least 30 days in a cold cellar.",
     "beer": "#aaaaaa",
     "slug": "strong-lager",
     "tagline": [
@@ -70,7 +60,6 @@
       "Grainy",
       "Bone dry finish"
     ],
-    "flag": "At least 36 days in the cellar, our longest rest",
     "map": [
       60,
       -60,
@@ -85,18 +74,9 @@
       "label": "#333333",
       "accent": "#000000"
     },
-    "bestWithin": "9 months from packing",
-    "keep": "Store below 25°C, out of direct light",
     "occasion": "Spicy food and hot days. Anything that needs cooling down.",
-    "formats": [
-      "650 mL bottle",
-      "Can",
-      "Keg"
-    ],
     "bitterness": "Low",
     "colourWord": "Pale straw",
-    "madeWith": "Water, barley malt, rice, hops, yeast",
-    "proof": "Malt and rice only. At least 36 days in the cellar, our longest rest.",
     "beer": "#d5d5d5",
     "slug": "dry-lager",
     "tagline": [
@@ -124,7 +104,6 @@
       "Resin",
       "Firm bitterness"
     ],
-    "flag": "Never pasteurised. Kept below 6°C from tank to tap",
     "map": [
       0,
       62,
@@ -139,18 +118,9 @@
       "label": "#d6d6d6",
       "accent": "#ffffff"
     },
-    "bestWithin": "4 months from packing",
-    "keep": "Keep cold, below 6°C, out of light",
     "occasion": "Slow sipping for the hop crowd. Stands up to rich curries.",
-    "formats": [
-      "650 mL bottle",
-      "Can",
-      "Keg"
-    ],
     "bitterness": "High",
     "colourWord": "Amber",
-    "madeWith": "Water, barley malt, hops, yeast",
-    "proof": "Never pasteurised. Kept below 6°C from tank to tap.",
     "beer": "#818181",
     "slug": "ipa",
     "tagline": [
@@ -179,7 +149,6 @@
       "Light clove",
       "Hazy"
     ],
-    "flag": "Never pasteurised. Kept below 6°C from tank to tap",
     "map": [
       62,
       34,
@@ -194,18 +163,9 @@
       "label": "#333333",
       "accent": "#000000"
     },
-    "bestWithin": "4 months from packing",
-    "keep": "Keep cold, below 6°C, out of light",
     "occasion": "A hot afternoon, light bites and long lunches.",
-    "formats": [
-      "650 mL bottle",
-      "Can",
-      "Keg"
-    ],
     "bitterness": "Low",
     "colourWord": "Hazy pale gold",
-    "madeWith": "Water, barley malt, wheat, oats, coriander, orange peel, hops, yeast",
-    "proof": "Never pasteurised. Kept below 6°C from tank to tap.",
     "beer": "#d2d2d2",
     "slug": "witbier",
     "tagline": [

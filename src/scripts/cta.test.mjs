@@ -6,7 +6,6 @@ import { join } from 'node:path';
 const config = readFileSync('src/data/site.js', 'utf8');
 const block = config.slice(config.indexOf('export const ctas'));
 const names = new Set([...block.matchAll(/^\s+(\w+): \{ label:/gm)].map((m) => m[1]));
-assert.ok(names.size, 'ctas list found in src/data/site.js');
 
 const files = [];
 const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); });

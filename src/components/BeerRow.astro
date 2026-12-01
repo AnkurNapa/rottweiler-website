@@ -29,13 +29,6 @@ const band = `--c:${b.colour};--ink:${t.surface};--ink-2:${t.surface2};--cream:$
       </div>
       <ul class="notes">{b.notes.map((n) => <li>{n}</li>)}</ul>
       <p class="occasion"><span>Best for</span> {b.occasion}</p>
-      <dl class="label">
-        <div><dt>Made with</dt><dd>{b.madeWith}. Contains gluten.</dd></div>
-        <div><dt>Formats</dt><dd>{b.formats.join(' · ')}</dd></div>
-        <div><dt>Keep</dt><dd>{b.keep}</dd></div>
-        <div><dt>Best within</dt><dd>{b.bestWithin}</dd></div>
-      </dl>
-      <div class="flag">{b.proof}</div>
       <div class="row-links">
         <a class="pill" href={asset(`beers/${b.slug}/`)}>Explore {b.name}</a>
       </div>

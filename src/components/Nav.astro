@@ -8,7 +8,7 @@ const panels = {
     big: beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` })),
     cols: [
       { head: 'Find your beer', links: [['#finder', 'Pick your dog'], ['#taste', 'Taste map'], ['#pack', 'Meet all four']] },
-      { head: 'For the trade', links: [['#trade', 'Work with us'], [asset('trade-sheet/'), 'Trade sheet']] },
+      { head: 'For the trade', links: [['#trade', 'Bars and stores']] },
     ],
   },
 };
@@ -37,12 +37,10 @@ const panels = {
         </li>
       ) : <li><a href={`#${s.id}`}>{s.label}</a></li>)}
     </ul>
-    <a class="nav-join" href="#find">Join the pack</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
       <div>
         {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
-        <a href="#find">Join the pack</a>
       </div>
     </details>
   </div>
