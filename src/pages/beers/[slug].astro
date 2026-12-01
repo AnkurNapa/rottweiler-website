@@ -1,8 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AgeGate from '../../components/AgeGate.astro';
-import Can from '../../components/Can.astro';
-import Glass from '../../components/Glass.astro';
 import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
 import beers from '../../data/beers.json';
@@ -13,6 +11,7 @@ export function getStaticPaths() {
 }
 const { beer: b } = Astro.props;
 const others = beers.filter((x) => x.id !== b.id);
+const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler' };
 const stats = [
   [`${b.abv.toFixed(1)}%`, 'alcohol by volume.'],
   [`${b.bu}`, `bitterness units. ${b.bitterness} on the tongue.`],
@@ -33,7 +32,7 @@ const stats = [
       <p class="p-kicker">{b.persona}</p>
       <h1>Rottweiler {b.name}</h1>
       <p class="p-tag"><span>{b.tagline[0]}</span> <span class="grad">{b.tagline[1]}</span></p>
-      <div class="p-can"><Can beer={b} /></div>
+      <div class="p-can"><img class="shot" src={asset(`img/glass/${b.id}.jpg`)} alt={`Rottweiler ${b.name} in ${GLASS[b.glass]}, with the standing Rottweiler badge etched on the glass`} width="900" height="1170" fetchpriority="high" /></div>
     </section>
 
     <section class="p-highlights" aria-labelledby="hl">
@@ -46,7 +45,7 @@ const stats = [
     </section>
 
     <section class="p-video">
-      <div class="wrap"><VideoBlock name={b.video} label={`Rottweiler ${b.name} style beer being poured`} caption={`Best poured slowly. ${b.style}.`} /></div>
+      <div class="wrap"><VideoBlock name={b.video} label={`Rottweiler ${b.name} style beer being poured`} caption={`${b.style}.`} /></div>
     </section>
 
     <section class="p-statement">
@@ -59,7 +58,7 @@ const stats = [
     <section class="p-taste" id="taste" aria-labelledby="taste-h">
       <div class="wrap">
         <div class="p-glass">
-          <Glass beer={b} size="lg" />
+          <img class="shot-detail" src={asset(`img/glass/${b.id}-detail.jpg`)} alt="" width="600" height="677" loading="lazy" />
         </div>
         <div>
           <h2 id="taste-h">How it tastes.</h2>
@@ -94,7 +93,7 @@ const stats = [
         <div class="p-others">
           {others.map((o) => (
             <a href={asset(`beers/${o.slug}/`)}>
-              <Can beer={o} size="sm" />
+              <img class="shot-sm" src={asset(`img/glass/${o.id}.jpg`)} alt="" width="900" height="1170" loading="lazy" />
               <b>Rottweiler {o.name}</b>
               <span>{o.persona} · {o.abv.toFixed(1)}%</span>
               <span class="more">Learn more &rsaquo;</span>

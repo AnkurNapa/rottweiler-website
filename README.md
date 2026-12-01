@@ -45,8 +45,10 @@ Every live version has a release tag named by date, such as `v2026.12.01` (a sec
 
 - The Technical Manual is confidential, so the site only shows what would go on a label. Do not add recipes, suppliers or process steps.
 - The dog photos were generated in Canva for this site.
+- The glass shots in `public/img/glass/` are our own Blender renders. The build lives in `~/Documents/blender-lab/rottweiler-cans` (`build.py` renders, `finish.py` makes the web files).
+- The standing Rottweiler badge is traced from a CC0 drawing on rawpixel. The source and the traced path are in `private/logo/`. Have a designer redraw it before it goes on packaging or into a trademark filing.
 - The gallery photos in `public/img/gallery/` are CC0 (public domain, free for commercial use, no credit needed), found through Openverse: Rottweiler photos from Wikimedia Commons and rawpixel, the tap pour and glass from StockSnap, hops and tanks from Flickr. They were resized and stripped of metadata.
 
 ## Video credits and licences
 
-The pour loops in `public/video/` are cut from Mixkit clips 52410, 52413, 52414 and 8692 (mixkit.co). Each clip page offers it free for commercial or personal use under the Mixkit Stock Video Free License. Read the full licence at mixkit.co/license before launch to confirm the credit terms. The clips were trimmed, muted and re-encoded for the web.
+The pour loops in `public/video/` are cut from Mixkit clips 8710 (home), 8692 (Strong Lager), 8709 (Dry Lager), 43867 (IPA) and 8708 (Witbier) (mixkit.co). Each clip page offers it free for commercial or personal use under the Mixkit Stock Video Free License. Read the full licence at mixkit.co/license before launch to confirm the credit terms. The clips were trimmed to 8 seconds, muted, turned black and white and re-encoded for the web.

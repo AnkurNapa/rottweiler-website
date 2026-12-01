@@ -485,15 +485,11 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .p-tag { margin: 0; font-size: clamp(32px, 4.6vw, 64px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05 }
 .p-can { margin: 28px 0 24px; height: clamp(360px, 52vw, 620px); display: grid; place-items: center; position: relative }
 .p-can::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--beer) 28%, transparent), transparent 65%); filter: blur(10px) }
-.can { position: relative; height: 100%; width: auto; overflow: visible }
-.can-lg { animation: float 6s ease-in-out infinite }
+/* Studio renders on black: screen blending drops the black so the glass sits on any dark band. */
+.p-can .shot { position: relative; height: clamp(360px, 52vw, 620px); width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: screen }
+.shot-sm { height: 260px; width: auto; margin-bottom: 10px; mix-blend-mode: screen; transition: transform .4s cubic-bezier(.2,.7,.2,1) }
+.p-others a:hover .shot-sm { transform: translateY(-8px) }
 @keyframes float { 50% { transform: translateY(-12px) } }
-.can text { fill: #f5f5f5; font-family: var(--serif) }
-.can .can-brand { font-size: 17px; font-weight: 700; letter-spacing: .32em }
-.can .can-name { font-size: 25px; font-weight: 700; letter-spacing: .02em }
-.can .can-style { font-size: 8.5px; letter-spacing: .14em; fill: #bdbdbd }
-.can .can-abv { font-size: 13px; font-weight: 700; letter-spacing: .12em; fill: #0a0a0a }
-.can .can-persona { font-size: 9px; letter-spacing: .3em; fill: #a8a8a8 }
 .pill.big { min-height: 48px; padding: 12px 28px; font-size: 17px }
 .p-note { color: #a8a8a8; font-size: 15px; margin: 10px 0 0 }
 .p-highlights { padding: 72px 0 96px; background: #0d0d0d; text-align: left }
@@ -536,8 +532,6 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .p-others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
 .p-others a { display: grid; justify-items: center; gap: 6px; color: #f5f5f5; text-decoration: none; padding: 24px; border-radius: 28px; transition: background .3s }
 .p-others a:hover { background: #1a1a1a }
-.can-sm { height: 240px; margin-bottom: 14px; transition: transform .4s cubic-bezier(.2,.7,.2,1) }
-.p-others a:hover .can-sm { transform: translateY(-8px) }
 .p-others span { color: #a8a8a8; font-size: 15px }
 .p-others .more { color: #f5f5f5 }
 @media (max-width: 760px) {
@@ -547,7 +541,6 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
   .glass.big { width: 130px; height: 245px }
   .p-glass { min-height: 300px }
 }
-@media (prefers-reduced-motion: reduce) { .can-lg { animation: none } }
 .chips a { border-radius: 980px }
 /* compact actions in Find us */
 .join .btn.solid, .findus .btn.line { font-size: 14px; padding: 9px 18px; min-height: 40px; width: auto; justify-self: start }
@@ -575,6 +568,7 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .glassware .line { stroke-width: 2.4 }
 .glassware-lg .line { stroke-width: 1.8 }
 .p-glass { background: none; min-height: 300px }
+.p-glass .shot-detail { width: min(100%, 460px); height: auto; mix-blend-mode: screen }
 @media (max-width: 760px) { .glassware-lg svg { width: 96px; height: 168px } }
 
 /* journal */
