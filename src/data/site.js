@@ -22,10 +22,9 @@ export const sections = [
 
 // WhatsApp click-to-chat with a ready message, so each action is one tap.
 export const wa = (text) => `https://wa.me/${contact.phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
-export const joinLink = wa('Hi Rottweiler, please add me to the pack for launch news.');
+export const joinLink = wa('Hi Rottweiler, please add me to the pack for news.');
 export const localLink = wa('Hi Rottweiler, I would love to drink you at my local: ');
 export const tradeLink = wa('Hi Rottweiler, I run a bar, store or canteen and would like your trade sheet and terms.');
-export const pourLink = (name) => wa(`Hi Rottweiler, tell me when ${name} pours near me.`);
 
 // Every call to action on the site, in one place. Components render these through Cta.astro,
 // which tags each link with data-cta so analytics logs one cta_click event per key.
@@ -35,5 +34,4 @@ export const ctas = {
   local: { label: 'Tell us your local', href: localLink },
   trade: { label: 'Message our trade team', href: tradeLink },
   tradeSheet: { label: 'View the trade sheet', href: asset('trade-sheet/') },
-  pour: { label: 'Tell me when it pours', href: pourLink },
 };

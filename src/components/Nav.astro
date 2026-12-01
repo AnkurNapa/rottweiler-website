@@ -1,10 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import beers from '../data/beers.json';
 import { asset, sections } from '../data/site.js';
 
-// Two menu items open an Apple style panel: The pack and Journal. The rest are plain links.
-const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+// The pack opens an Apple style panel. The rest are plain links.
 const panels = {
   pack: {
     big: beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` })),
@@ -38,28 +36,12 @@ const panels = {
           </div>
         </li>
       ) : <li><a href={`#${s.id}`}>{s.label}</a></li>)}
-      <li class="nav-dd">
-        <a href={asset('blog/')}>Journal</a>
-        <div class="dd-panel">
-          <div class="wrap dd-in">
-            <div class="dd-big">
-              <p class="dd-k">Latest stories</p>
-              {posts.map((p) => <a href={asset(`blog/${p.id}/`)}>{p.data.title}<small>{p.data.category}</small></a>)}
-            </div>
-            <div class="dd-col">
-              <p class="dd-k">Journal</p>
-              <a href={asset('blog/')}>All stories</a>
-            </div>
-          </div>
-        </div>
-      </li>
     </ul>
     <a class="nav-join" href="#find">Join the pack</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
       <div>
         {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
-        <a href={asset('blog/')}>Journal</a>
         <a href="#find">Join the pack</a>
       </div>
     </details>

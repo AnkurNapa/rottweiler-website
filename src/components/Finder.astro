@@ -1,7 +1,6 @@
 ---
 import beers from '../data/beers.json';
 import { asset } from '../data/site.js';
-import Cta from './Cta.astro';
 
 // Each answer awards points to beers as "id:points". The last question counts double because it asks about taste directly.
 const questions = [
@@ -55,7 +54,6 @@ const questions = [
             <p>{b.occasion}</p>
             <div class="btns">
               <a class="btn solid" href={`#beer-${b.id}`}>See the beer</a>
-              <Cta name="pour" beer={`Rottweiler ${b.name}`} class="btn ghost" />
             </div>
             <div class="btns minor">
               <button class="link share" type="button" data-share={`My Rottweiler is ${b.persona}. Which one are you? For adults of legal drinking age.`}>Share my dog</button>

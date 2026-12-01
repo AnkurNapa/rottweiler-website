@@ -1,6 +1,5 @@
 ---
 import { asset } from '../data/site.js';
-import Cta from './Cta.astro';
 import Glass from './Glass.astro';
 
 const { beer: b } = Astro.props;
@@ -14,7 +13,6 @@ const band = `--c:${b.colour};--ink:${t.surface};--ink-2:${t.surface2};--cream:$
     <div class="pic">
       <img src={asset(`img/${b.img}.jpg`)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408">
       <div class="seal" aria-hidden="true"><b>{b.abv.toFixed(1)}</b><span>% ABV</span></div>
-      <div class="persona"><span>Launching soon</span></div>
     </div>
     <div class="info">
       <div class="char">{b.persona}</div>
@@ -40,7 +38,6 @@ const band = `--c:${b.colour};--ink:${t.surface};--ink-2:${t.surface2};--cream:$
       <div class="flag">{b.proof}</div>
       <div class="row-links">
         <a class="pill" href={asset(`beers/${b.slug}/`)}>Explore {b.name}</a>
-        <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pour" arrow />
       </div>
     </div>
   </div>

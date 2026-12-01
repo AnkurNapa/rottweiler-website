@@ -7,7 +7,6 @@ import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
 import beers from '../../data/beers.json';
 import { asset } from '../../data/site.js';
-import Cta from '../../components/Cta.astro';
 
 export function getStaticPaths() {
   return beers.map((beer) => ({ params: { slug: beer.slug }, props: { beer } }));
@@ -29,7 +28,6 @@ const stats = [
       <a class="pnav-name" href={asset('')}><svg aria-hidden="true"><use href="#badge"/></svg>Rottweiler {b.name}</a>
       <div class="pnav-links">
         <a href="#overview">Overview</a><a href="#taste">Taste</a><a href="#specs">Specs</a>
-        <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pill"><span class="long">Tell me when it pours</span><span class="short">Notify me</span></Cta>
       </div>
     </div>
   </nav>
@@ -39,8 +37,7 @@ const stats = [
       <h1>Rottweiler {b.name}</h1>
       <p class="p-tag"><span>{b.tagline[0]}</span> <span class="grad">{b.tagline[1]}</span></p>
       <div class="p-can"><Can beer={b} /></div>
-      <Cta name="pour" beer={`Rottweiler ${b.name}`} class="pill big" />
-      <p class="p-note">Launching soon in Pune · {b.formats.join(' · ')}</p>
+      <p class="p-note">{b.formats.join(' · ')}</p>
     </section>
 
     <section class="p-highlights" aria-labelledby="hl">
