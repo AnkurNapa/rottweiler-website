@@ -11,6 +11,9 @@ export const contact = {
 // Google Analytics 4 measurement ID, for example 'G-ABC123XYZ'. Leave empty to switch analytics off.
 export const gaId = 'G-1ZHW47YJDC';
 
+// The brand's YouTube channel: footer link and the site's sameAs data.
+export const YOUTUBE = 'https://www.youtube.com/@rottweilerbeer';
+
 export const sections = [
   { id: 'finder', label: 'Pick your dog' },
   { id: 'pack', label: 'The pack' },
@@ -26,4 +29,5 @@ export const wa = (text) => `https://wa.me/${contact.phone.replace(/\D/g, '')}?t
 // which tags each link with data-cta so analytics logs one cta_click event per key.
 // Change a label or link here and every button that uses it updates.
 export const ctas = {
+  youtube: { label: 'YouTube', href: YOUTUBE },
 };

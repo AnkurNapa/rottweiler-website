@@ -5,7 +5,7 @@ import '../styles/global.css';
 import '../styles/apple-polish.css';
 import Badge from '../components/Badge.astro';
 import Analytics from '../components/Analytics.astro';
-import { asset } from '../data/site.js';
+import { asset, YOUTUBE } from '../data/site.js';
 
 const {
   title = 'Rottweiler',
@@ -65,6 +65,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       url: Astro.site.href,
       logo: abs('favicon.svg'),
       foundingDate: '2026',
+      sameAs: [YOUTUBE],
     })} />
   </head>
   <body>

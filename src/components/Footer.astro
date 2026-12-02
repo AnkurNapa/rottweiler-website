@@ -1,6 +1,6 @@
 ---
 import beers from '../data/beers.json';
-import { asset } from '../data/site.js';
+import { asset, YOUTUBE } from '../data/site.js';
 const home = asset('');
 ---
 <footer>
@@ -29,6 +29,7 @@ const home = asset('');
           <li><a href={`${home}#story`}>Our story</a></li>
           <li><a href={`${home}#taste`}>Taste map</a></li>
           <li><a href={`${home}#trade`}>Trade</a></li>
+          <li><a href={YOUTUBE} target="_blank" rel="noopener" data-cta="youtube">YouTube <span aria-hidden="true">&nearr;</span></a></li>
         </ul>
       </div>
     </div>
