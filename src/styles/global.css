@@ -737,12 +737,12 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 @media (min-width: 881px) { .hero .chips { flex-wrap: nowrap; width: max-content } }
 @media (max-width: 380px) { .chart svg { min-width: 0 } .chart text { font-size: 19px } .chart .lbl { font-size: 20px } }
 
-/* Page template rules, 2 Dec 2026, in the site's own fonts.
+/* Page template rules, 2 Dec 2026.
    Every section title is one H2 size. Bigger type is kept on purpose only for statements:
    the hero, "Calm until it matters", "Poured slow" and each beer page's tagline. */
-#finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 52px; line-height: 1.04; letter-spacing: -.035em }
+#finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em }
 @media (max-width: 680px) {
-  #finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 34px }
+  #finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 28px }
 }
 .btn { font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; min-height: 48px; border-radius: 980px }
 /* One background on beer pages: black throughout, soft lines where sections meet. */
@@ -778,3 +778,28 @@ footer ul a:hover { color: #fff }
 .foot-beers a { display: grid; gap: 2px }
 .foot-beers small { font-size: 12px; color: #86868b }
 @media (max-width: 680px) { .foot-cta { padding: 22px 20px; margin-bottom: 40px } .foot-cta .btn { width: 100% } .foot-k { font-size: 21px } }
+
+/* Typography system (Ankur's sheet, 2 Dec 2026): one font, Inter, weights 400 500 600 800.
+   Desktop size first, phone size where it changes. Colours stay black and white. */
+:root { --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; --serif: var(--sans); --mono: var(--sans) }
+body { font-size: 17px; font-weight: 400; line-height: 1.6; letter-spacing: 0 }
+.lockup svg { width: 35px; height: 35px }
+nav.top ul a { font-size: 16px; font-weight: 500 }
+.nav-cta { font-size: 16px; min-height: 44px; padding: 0 20px }
+/* H1 and the deliberate statements share the top of the scale */
+.hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.03em }
+.hero p.lead, .p-statement p, .pour-sec p { font-size: 20px; font-weight: 400; line-height: 1.5 }
+.p-tag, .info h3, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em }
+.quiz legend, .traits b, .foot-k, .card h3, .info .char { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em }
+.eyebrow, .chips a, footer, footer ul a, .p-note, .glassware figcaption, .legal { font-size: 14px; font-weight: 400 }
+.eyebrow { font-weight: 500 }
+.btn, .pill.big { font-size: 16px; font-weight: 500; min-height: 48px; border-radius: 980px }
+@media (max-width: 680px) {
+  body { font-size: 16px }
+  .lockup svg { width: 30px; height: 30px }
+  .hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 40px }
+  .hero p.lead, .p-statement p, .pour-sec p { font-size: 17px }
+  .p-tag, .info h3, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 28px }
+  .quiz legend, .traits b, .foot-k, .card h3, .info .char { font-size: 20px }
+}
+@media (max-width: 880px) { .menu[open] > div a, .menu[open] > div a.m-beer { font-size: 18px; font-weight: 500; padding: 10px 0 } }
