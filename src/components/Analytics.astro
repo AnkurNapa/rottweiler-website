@@ -34,6 +34,8 @@ import { gaId, asset } from '../data/site.js';
         else if (choice !== 'no') box.hidden = false;
         document.getElementById('consent-yes').addEventListener('click', function () { save('yes'); });
         document.getElementById('consent-no').addEventListener('click', function () { save('no'); });
+        // The footer's Analytics choice link opens the box again.
+        document.addEventListener('click', function (e) { if (e.target.closest('[data-consent-open]')) box.hidden = false; });
         // Key actions become events. Every call to action logs cta_click with its name from the ctas list
         // in src/data/site.js, so reports hold steady when button wording changes.
         document.addEventListener('click', function (e) {

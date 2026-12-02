@@ -43,7 +43,7 @@ nav.top ul a:hover { color: var(--gold-hi) }
 .btn.ghost:hover { background: color-mix(in srgb, var(--gold) 15%, transparent) }
 
 /* hero */
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line) }
+.hero { position: relative; overflow: hidden }
 .hero .bg { position: absolute; inset: 0; background: var(--img) 60% 30% / cover no-repeat; animation: settle 2.4s cubic-bezier(.2,.7,.2,1) both }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 6%, color-mix(in srgb, var(--ink) 60%, transparent) 36%, transparent 58%), linear-gradient(0deg, var(--ink), transparent 30%) }
 @keyframes settle { from { transform: scale(1.08) } }
@@ -52,7 +52,6 @@ nav.top ul a:hover { color: var(--gold-hi) }
 .hero h1 { font-family: var(--serif); font-size: clamp(52px, 8vw, 104px); line-height: .98; letter-spacing: -.015em; margin: 22px 0 22px }
 .hero h1 i { color: var(--gold-hi) }
 .hero p.lead { color: var(--muted); font-size: 19px; max-width: 30em; margin: 0 0 32px }
-.hero .frame { position: absolute; inset: 18px; border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); pointer-events: none; z-index: 1 }
 
 /* ticker */
 .ticker { overflow: hidden; white-space: nowrap; background: var(--rust) }
@@ -207,7 +206,6 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
   .traits div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 12px }
   .specs div { min-width: 0; flex: 1; padding: 10px }
   .specs b { font-size: 18px }
-  .hero .frame { inset: 10px }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .bg, .ticker div, .cue::after, .pint i { animation: none }
@@ -641,7 +639,6 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
   .menu summary { min-height: 34px; padding: 6px 14px; border-radius: 980px; border: 0; background: #1f1f1f; font-size: 13px; letter-spacing: 0; text-transform: none; font-family: var(--sans) }
   .menu div { border-radius: 18px; overflow: hidden; border-color: #333; background: rgba(22,22,22,.96); backdrop-filter: blur(20px) }
   .menu div a { text-transform: none; letter-spacing: 0; font-size: 16px }
-  .hero .frame { display: none }
   .hero .txt { text-align: center; margin-inline: auto }
   .hero .btns, .chips { justify-content: center }
   .hero h1 { font-size: clamp(46px, 13vw, 60px); letter-spacing: -.04em }
@@ -816,3 +813,15 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
 .path-cta { margin-top: 8px; font-size: 16px; font-weight: 500 }
 @media (max-width: 880px) { .path-grid { grid-template-columns: 1fr; gap: 14px } }
 @media (max-width: 680px) { #paths-h { font-size: 28px; margin-bottom: 24px } .path-card { padding: 22px } .path-need { font-size: 20px } .path-line { font-size: 16px } }
+/* At the sheet's 72px the hero copy sat at the foot of a tall hero; centred beside the dog it holds its weight. */
+@media (min-width: 881px) { .hero .wrap { align-content: center; padding-block: 96px } .hero p.lead { margin-bottom: 28px } }
+
+/* Page template rules 1 and 2: every home section keeps the hero's dark tone on one continuous black,
+   with a thin soft line where sections meet. The Guard glow stays as atmosphere on the same black. */
+#top > section:not(.hero), .beer { background-color: #0a0a0a }
+#top > section:not(.hero):not(.guard) { background-image: none }
+#top > section + section, .beer + .beer { border-top: 1px solid #1f1f1f }
+.map { background: #0a0a0a }
+/* Sitemap footer: legal links only, plus the analytics choice so a visitor can change it later. */
+footer .legal-links button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer }
+footer .legal-links button.link:hover { color: var(--cream) }
