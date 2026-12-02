@@ -1,7 +1,6 @@
 ---
 import beers from '../data/beers.json';
 import { asset } from '../data/site.js';
-import Cta from './Cta.astro';
 const home = asset('');
 ---
 <footer>
@@ -11,10 +10,7 @@ const home = asset('');
         <p class="foot-k">Which Rottweiler are you?</p>
         <p class="foot-line">Three quick questions. One beer from the pack.</p>
       </div>
-      <div class="foot-btns">
-        <a class="btn solid" href={`${home}#finder`}>Pick your dog <span aria-hidden="true">&rarr;</span></a>
-        <Cta name="launch" class="btn ghost" />
-      </div>
+      <a class="btn solid" href={`${home}#finder`}>Pick your dog <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="grid">
       <div>

@@ -26,5 +26,4 @@ export const wa = (text) => `https://wa.me/${contact.phone.replace(/\D/g, '')}?t
 // which tags each link with data-cta so analytics logs one cta_click event per key.
 // Change a label or link here and every button that uses it updates.
 export const ctas = {
-  launch: { label: 'Launch news on WhatsApp', href: wa('Hi Rottweiler, please tell me when the beer launches.') },
 };

@@ -28,9 +28,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonical}>
-    <meta property="og:image" content={abs('img/hero.jpg')}>
-    <meta property="og:image:width" content="1680">
-    <meta property="og:image:height" content="944">
+    <meta property="og:image" content={abs('img/og.jpg')}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A Rottweiler outlined in white on black, with the line Loyal to the last drop.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml">
     <link rel="sitemap" href={asset('sitemap-index.xml')}>
