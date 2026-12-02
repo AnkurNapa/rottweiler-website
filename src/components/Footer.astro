@@ -5,6 +5,13 @@ const home = asset('');
 ---
 <footer>
   <div class="wrap">
+    <div class="foot-cta">
+      <div>
+        <p class="foot-k">Which Rottweiler are you?</p>
+        <p class="foot-line">Three quick questions. One beer from the pack.</p>
+      </div>
+      <a class="btn solid" href={`${home}#finder`}>Pick your dog <span aria-hidden="true">&rarr;</span></a>
+    </div>
     <div class="grid">
       <div>
         <a class="lockup" href={home}><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b></span></a>
@@ -12,12 +19,11 @@ const home = asset('');
       </div>
       <div>
         <h4>The beers</h4>
-        <ul>{beers.map((b) => <li><a href={asset(`beers/${b.slug}/`)}>Rottweiler {b.name}</a></li>)}</ul>
+        <ul class="foot-beers">{beers.map((b) => <li><a href={asset(`beers/${b.slug}/`)}>{b.name}<small>{b.persona} · {b.abv.toFixed(1)}%</small></a></li>)}</ul>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href={`${home}#finder`}>Pick your dog</a></li>
           <li><a href={`${home}#pack`}>The pack</a></li>
           <li><a href={`${home}#story`}>Our story</a></li>
           <li><a href={`${home}#taste`}>Taste map</a></li>
@@ -28,7 +34,7 @@ const home = asset('');
     </div>
     <div class="big" aria-hidden="true">ROTTWEILER</div>
     <div class="legal">
-      <span class="legal-links"><strong>© 2026 Rottweiler</strong><a href={asset('privacy/')}>Privacy</a></span>
+      <span class="legal-links"><strong>© 2026 Rottweiler</strong><a href={asset('privacy/')}>Privacy</a><a href="#">Back to top <span aria-hidden="true">&uarr;</span></a></span>
       <span>Drink responsibly. For adults of legal drinking age only. Do not drink and drive.</span>
     </div>
   </div>

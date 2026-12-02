@@ -750,3 +750,31 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 footer .legal-links { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap }
 footer .legal-links a { color: var(--muted); text-decoration: none }
 footer .legal-links a:hover { color: var(--cream) }
+
+/* Header and footer, 2 Dec 2026: one action button on the right (sitemap rule), readable menu text,
+   the four beers in the phone menu and one menu on every page. */
+nav.top ul { margin-left: auto; gap: 28px }
+nav.top ul a { font-size: 15px; letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 6px }
+nav.top .chev { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .25s }
+nav.top .nav-dd:hover .chev, nav.top .nav-dd:focus-within .chev { transform: rotate(180deg) }
+.nav-cta { display: inline-flex; align-items: center; min-height: 36px; padding: 0 18px; border-radius: 980px; background: #f5f5f7; color: #0a0a0a; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s }
+.nav-cta:hover { background: #fff }
+.menu .m-k { margin: 20px 0 4px; font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #86868b }
+.menu[open] > div a.m-beer { font-size: 19px; font-weight: 500; padding: 6px 0; display: flex; align-items: baseline; gap: 10px }
+.m-beer small { font-size: 13px; font-weight: 400; color: #86868b; letter-spacing: 0 }
+@media (max-width: 880px) { .nav-cta { display: none } }
+/* Beer pages: the main menu scrolls away and the beer bar under it stays, the Apple way. */
+nav.top:has(+ .pnav) { position: relative }
+.pnav-name { font-size: 17px }
+
+.foot-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 32px; margin-bottom: 56px; border: 1px solid #262626; border-radius: 28px; background: #141414 }
+.foot-k { margin: 0; color: #f5f5f7; font-size: 24px; font-weight: 600; letter-spacing: -.02em }
+.foot-line { margin: 4px 0 0; color: var(--muted); font-size: 15px }
+.foot-cta .btn { background: #f5f5f7; color: #0a0a0a; border-color: #f5f5f7 }
+.foot-cta .btn:hover { background: #fff }
+footer ul { gap: 12px }
+footer ul a { font-size: 15px; color: #c7c7cc }
+footer ul a:hover { color: #fff }
+.foot-beers a { display: grid; gap: 2px }
+.foot-beers small { font-size: 12px; color: #86868b }
+@media (max-width: 680px) { .foot-cta { padding: 22px 20px; margin-bottom: 40px } .foot-cta .btn { width: 100% } .foot-k { font-size: 21px } }

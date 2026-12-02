@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AgeGate from '../../components/AgeGate.astro';
 import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
+import Nav from '../../components/Nav.astro';
 import beers from '../../data/beers.json';
 import { asset } from '../../data/site.js';
 
@@ -19,9 +20,10 @@ const stats = [
 ---
 <Base title={`Rottweiler ${b.name} · ${b.tagline.join(' ')}`} description={`${b.persona}. ${b.blurb}`}>
   <AgeGate />
+  <Nav onHome={false} />
   <nav class="pnav" aria-label={`Rottweiler ${b.name}`}>
     <div class="wrap">
-      <a class="pnav-name" href={asset('')}><svg aria-hidden="true"><use href="#badge"/></svg>Rottweiler {b.name}</a>
+      <a class="pnav-name" href="#overview">Rottweiler {b.name}</a>
       <div class="pnav-links">
         <a href="#overview">Overview</a><a href="#taste">Taste</a><a href="#specs">At a glance</a>
       </div>

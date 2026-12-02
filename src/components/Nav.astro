@@ -2,31 +2,35 @@
 import beers from '../data/beers.json';
 import { asset, sections } from '../data/site.js';
 
-// The pack opens an Apple style panel. The rest are plain links.
-const panels = {
-  pack: {
-    big: beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` })),
-    cols: [
-      { head: 'Which one is yours?', links: [['#finder', 'Pick your dog'], ['#taste', 'Taste map'], ['#pack', 'Meet all four']] },
-      { head: 'For the trade', links: [['#trade', 'Pubs, bars and shops']] },
-    ],
-  },
-};
+// One menu for the home page and the beer pages. On the home page links are plain #anchors so the
+// scroll spy can mark the section in view; elsewhere they point back to the home page.
+const { onHome = true } = Astro.props;
+const home = asset('');
+const to = (id) => (onHome ? `#${id}` : `${home}#${id}`);
+
+// "Pick your dog" is the one action, so it is the button on the right, not a menu link.
+const ACTION = sections.find((s) => s.id === 'finder');
+const items = sections.filter((s) => s !== ACTION);
+const beerLinks = beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` }));
+const cols = [
+  { head: 'Which one is yours?', links: [[to('finder'), 'Pick your dog'], [to('taste'), 'Taste map'], [to('pack'), 'Meet all four']] },
+  { head: 'For the trade', links: [[to('trade'), 'Pubs, bars and shops']] },
+];
 ---
 <nav class="top" aria-label="Main navigation">
   <div class="wrap">
-    <a class="lockup" href="#top"><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b></span></a>
+    <a class="lockup" href={onHome ? '#top' : home}><svg aria-hidden="true"><use href="#badge"/></svg><span><b>ROTTWEILER</b></span></a>
     <ul>
-      {sections.map((s) => s.id === 'pack' ? (
+      {items.map((s) => s.id === 'pack' ? (
         <li class="nav-dd">
-          <a href="#pack">{s.label}</a>
+          <a href={to('pack')}>{s.label}<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
           <div class="dd-panel">
             <div class="wrap dd-in">
               <div class="dd-big">
                 <p class="dd-k">Explore the pack</p>
-                {panels.pack.big.map((l) => <a href={l.href}>{l.label}<small>{l.note}</small></a>)}
+                {beerLinks.map((l) => <a href={l.href}>{l.label}<small>{l.note}</small></a>)}
               </div>
-              {panels.pack.cols.map((c) => (
+              {cols.map((c) => (
                 <div class="dd-col">
                   <p class="dd-k">{c.head}</p>
                   {c.links.map(([href, label]) => <a href={href}>{label}</a>)}
@@ -35,12 +39,16 @@ const panels = {
             </div>
           </div>
         </li>
-      ) : <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+      ) : <li><a href={to(s.id)}>{s.label}</a></li>)}
     </ul>
+    <a class="nav-cta" href={to(ACTION.id)}>{ACTION.label}</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
       <div>
-        {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+        {items.map((s) => <a href={to(s.id)}>{s.label}</a>)}
+        <p class="m-k">The beers</p>
+        {beerLinks.map((l) => <a class="m-beer" href={l.href}>{l.label}<small>{l.note}</small></a>)}
+        <a href={to(ACTION.id)}>{ACTION.label}</a>
       </div>
     </details>
   </div>
