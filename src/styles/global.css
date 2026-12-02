@@ -728,3 +728,11 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
   .vblock video { aspect-ratio: 4 / 5 }
   .vblock figcaption { left: 18px; right: 70px; bottom: 22px; font-size: 14px }
 }
+
+/* Alignment pass, 2 Dec 2026: one left edge for menu, sections and footer on every page. */
+.btn { justify-content: center }
+.gate .dob legend { margin-bottom: 12px }
+.product .wrap { max-width: 1200px }
+.cards { padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)); scroll-padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)) }
+@media (min-width: 881px) { .hero .chips { flex-wrap: nowrap; width: max-content } }
+@media (max-width: 380px) { .chart svg { min-width: 0 } .chart text { font-size: 19px } .chart .lbl { font-size: 20px } }
