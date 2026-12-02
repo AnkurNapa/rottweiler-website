@@ -1,4 +1,6 @@
 ---
+// Share preview. Bump OG_VERSION whenever og.jpg changes: WhatsApp, LinkedIn and Facebook cache images by URL.
+const OG_VERSION = '2026-12-02';
 import '../styles/global.css';
 import '../styles/apple-polish.css';
 import Badge from '../components/Badge.astro';
@@ -12,6 +14,8 @@ const {
 } = Astro.props;
 // Share previews need absolute URLs.
 const abs = (p) => new URL(asset(p), Astro.site).href;
+const OG_IMAGE = `${abs('img/og.jpg')}?v=${OG_VERSION}`;
+const OG_ALT = 'A Rottweiler outlined in white on black, with the line Loyal to the last drop.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -28,11 +32,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonical}>
-    <meta property="og:image" content={abs('img/og.jpg')}>
+    <meta property="og:image" content={OG_IMAGE}>
+    <meta property="og:image:secure_url" content={OG_IMAGE}>
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A Rottweiler outlined in white on black, with the line Loyal to the last drop.">
+    <meta property="og:image:alt" content={OG_ALT}>
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={OG_IMAGE}>
+    <meta name="twitter:image:alt" content={OG_ALT}>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml">
     <link rel="sitemap" href={asset('sitemap-index.xml')}>
     {gate && (
