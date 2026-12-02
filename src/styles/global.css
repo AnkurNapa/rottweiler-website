@@ -823,7 +823,7 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
 #top > section + section, .beer + .beer { border-top: 1px solid #1f1f1f }
 .map { background: #0a0a0a }
 /* Sitemap footer: legal links only, plus the analytics choice so a visitor can change it later. */
-footer .legal-links button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer }
+footer .legal-links button.link { background: none; border: 0; padding: 0; min-height: 0; font: inherit; line-height: inherit; color: var(--muted); text-decoration: none; cursor: pointer }
 footer .legal-links button.link:hover { color: var(--cream) }
 /* Footer wordmark: Inter draws R and W as overlapping parts, so a plain outline traced the overlaps.
    The letters are now filled with the footer black over a 2px stroke: the fill hides the inner lines
@@ -835,3 +835,8 @@ footer .big { color: #0a0a0a; -webkit-text-stroke: 2px rgba(255,255,255,.35); pa
 @media (max-width: 680px) { .path-grid { grid-template-columns: 1fr } }
 /* Grid children may shrink below their content width, so nothing pushes a column past the screen. */
 .guard .wrap > *, .foot-cta > * { min-width: 0 }
+
+/* Footer bottom line: every item sits on one text baseline; on phones the copyright takes its own line
+   and the three links share the next one. */
+footer .legal { align-items: baseline }
+@media (max-width: 680px) { footer .legal-links { row-gap: 10px } footer .legal-links strong { flex-basis: 100% } footer .legal { row-gap: 14px } }
