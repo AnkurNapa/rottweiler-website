@@ -803,3 +803,16 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
   .quiz legend, .traits b, .foot-k, .card h3, .info .char { font-size: 20px }
 }
 @media (max-width: 880px) { .menu[open] > div a, .menu[open] > div a.m-beer { font-size: 18px; font-weight: 500; padding: 10px 0 } }
+
+/* Home step 2, "What brings you here?": three visitor paths in the hero's dark tone. */
+.paths { background: var(--ink); padding-block: clamp(56px, 7vw, 96px) }
+#paths-h { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 14px 0 32px }
+.path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+.path-card { display: grid; align-content: start; gap: 10px; padding: 28px; border: 1px solid #262626; border-radius: 28px; background: #141414; color: #f5f5f5; text-decoration: none; transition: border-color .25s, transform .3s var(--ease) }
+.path-card:hover, .path-card:focus-visible { border-color: #8a8a8a; transform: translateY(-4px) }
+.path-who { font-size: 14px; font-weight: 500; color: #a1a1a6 }
+.path-need { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em }
+.path-line { font-size: 17px; color: #a1a1a6; line-height: 1.5 }
+.path-cta { margin-top: 8px; font-size: 16px; font-weight: 500 }
+@media (max-width: 880px) { .path-grid { grid-template-columns: 1fr; gap: 14px } }
+@media (max-width: 680px) { #paths-h { font-size: 28px; margin-bottom: 24px } .path-card { padding: 22px } .path-need { font-size: 20px } .path-line { font-size: 16px } }

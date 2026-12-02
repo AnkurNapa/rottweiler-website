@@ -1,0 +1,25 @@
+---
+// Home step 2 of the visitor journey, "Which way in?": one card per main visitor, each pointing to the
+// section that answers them. Beer lovers go to the quiz, Rottweiler people to the gallery, the trade to Trade.
+const PATHS = [
+  { who: 'Beer lovers', need: 'I want the one that suits me', line: 'Three quick questions and we match you with one of the four.', href: '#finder', cta: 'Pick your dog' },
+  { who: 'Rottweiler people', need: 'I love the dog', line: 'Four beers, four Rottweilers. Meet the dogs behind the names.', href: '#gallery', cta: 'See the pack' },
+  { who: 'Pubs, bars and shops', need: 'I want it on my list', line: 'Four beers your regulars will ask for by name.', href: '#trade', cta: 'For the trade' },
+];
+---
+<section class="sec paths" id="paths" aria-labelledby="paths-h">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2 id="paths-h">What brings you here?</h2>
+    <div class="path-grid">
+      {PATHS.map((p) => (
+        <a class="path-card" href={p.href}>
+          <span class="path-who">{p.who}</span>
+          <span class="path-need">{p.need}</span>
+          <span class="path-line">{p.line}</span>
+          <span class="path-cta">{p.cta} <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
