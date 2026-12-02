@@ -151,3 +151,35 @@ document.querySelectorAll('.vblock').forEach((box) => {
     if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else v.pause();
   }, { threshold: 0.35 }).observe(box);
 });
+
+// Gold follows the eye: a Rottweiler photo is full gold at the middle of the screen and fades back to grey
+// as it scrolls away. The CSS filter functions stay in the same order, so every step is a smooth blend.
+// At g = 1 the chain matches the #gold-tint duotone (fitted to within 1.4% on a grey ramp).
+const DOGS = 'img[src*="/img/guardian."], img[src*="/img/runner."], img[src*="/img/bite."], img[src*="/img/sunbather."], img[src*="/img/watch."], img[src*="/img/pub."], img[src*="/gallery/dog-"], .hero-dog';
+const OUTLINE = ' drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,255,255,.18))';
+const goldFilter = (g) => `grayscale(1) brightness(${(1 - 0.3 * g).toFixed(3)}) sepia(${g.toFixed(3)}) saturate(${(1 + 1.25 * g).toFixed(3)}) hue-rotate(${(-2 * g).toFixed(2)}deg) brightness(${(1 - 0.1 * g).toFixed(3)}) contrast(${(1.06 - 0.11 * g).toFixed(3)})`;
+const dogs = [...document.querySelectorAll(DOGS)];
+if (dogs.length) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const last = new Map();
+  const paint = () => {
+    const mid = innerHeight / 2;
+    for (const el of dogs) {
+      const r = el.getBoundingClientRect();
+      let g = 1;
+      if (!still) {
+        const d = Math.abs((r.top + r.bottom) / 2 - mid) / (innerHeight * 0.55);
+        g = Math.min(1, Math.max(0, 1 - d));
+        g = g * g * (3 - 2 * g); // ease in and out
+      }
+      if (Math.abs((last.get(el) ?? -1) - g) < 0.01) continue;
+      last.set(el, g);
+      el.style.filter = goldFilter(g) + (el.classList.contains('hero-dog') ? OUTLINE : '');
+    }
+  };
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  paint();
+}
