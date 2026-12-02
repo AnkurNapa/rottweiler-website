@@ -372,7 +372,11 @@ html.gate-open { overflow: hidden }
 /* black and white: pure tokens, white accents on black, black accents on white, greyscale photography */
 :root { --ink: #0a0a0a; --ink-2: #161616; --line: #2e2e2e; --gold: #d6d6d6; --gold-hi: #ffffff; --cream: #f5f5f5; --muted: #a8a8a8; --rust: #f5f5f5; --rust-hi: #ffffff; --paper: #f5f5f5 }
 .light { --ink: #f5f5f5; --ink-2: #e6e6e6; --cream: #0a0a0a; --muted: #4a4a4a; --line: #cfcfcf; --gold: #333333; --gold-hi: #000000; --rust: #0a0a0a }
-img, video, .hero .bg, .chart image { filter: grayscale(1) contrast(1.06) }
+img, video, .hero .bg { filter: grayscale(1) contrast(1.06) }
+/* Beer in the pour videos stays in real colour. */
+video.vloop { filter: none }
+/* Rottweiler photos get a gold duotone (filter #gold-tint, defined once in Base.astro). Glass renders, hops, tanks and the badge stay grey. */
+img[src*="/img/guardian."], img[src*="/img/runner."], img[src*="/img/bite."], img[src*="/img/sunbather."], img[src*="/img/watch."], img[src*="/img/pub."], img[src*="/gallery/dog-"], .chart image { filter: url(#gold-tint) contrast(1.06) }
 .quiz .btn, .match-card .btn.solid { background: var(--cream); color: var(--ink); border-color: var(--cream) }
 .quiz .btn:hover, .match-card .btn.solid:hover { background: var(--muted); border-color: var(--muted) }
 .btn.solid { background: var(--cream); color: var(--ink); border-color: var(--cream) }
@@ -398,13 +402,13 @@ footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 
 .eyebrow, .specs span, .label dt, .row .k, .chips b, .seal span, .flag { letter-spacing: .14em }
 .specs b, .seal b { font-family: var(--serif); font-weight: 800; font-size: 24px; letter-spacing: .02em }
 
-/* hero: greyscale cutout outlined in white so the dog pops off the black */
+/* hero: gold tinted cutout outlined in white so the dog pops off the black */
 .hero .bg { display: none }
 .hero { background: #0a0a0a }
 .hero .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 45% 70% at 72% 55%, rgba(255,255,255,.10), transparent 70%) }
 .hero-dog { position: absolute; z-index: 0; right: max(4vw, 24px); bottom: -2px; height: min(92%, 760px); width: auto; max-width: none;
   transform: scaleX(-1);
-  filter: grayscale(1) contrast(1.08) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,255,255,.18));
+  filter: url(#gold-tint) contrast(1.08) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,255,255,.18));
   animation: rise-in 1.4s cubic-bezier(.2,.7,.2,1) both;
   /* Room for the 28px glow: Safari clips filters at the element edge, which drew a box behind the dog. */
   box-sizing: content-box; padding: 48px; margin: -48px }

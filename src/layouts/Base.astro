@@ -69,6 +69,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     })} />
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <!-- Duotone: grey first, then near black shadows to warm gold highlights (#e8b860). -->
+      <filter id="gold-tint" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.03 0.52 0.91" />
+          <feFuncG type="table" tableValues="0.03 0.40 0.72" />
+          <feFuncB type="table" tableValues="0.03 0.20 0.38" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
     <Badge />
     <slot />
     <Analytics />
