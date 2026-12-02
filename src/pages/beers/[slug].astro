@@ -12,6 +12,8 @@ export function getStaticPaths() {
 }
 const { beer: b } = Astro.props;
 const others = beers.filter((x) => x.id !== b.id);
+// Tasting notes are tags, some adjectives and some nouns, so they read as a list, not a sentence.
+const noteList = b.notes.join(' · ');
 const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler' };
 const stats = [
   [`${b.abv.toFixed(1)}%`, 'alcohol by volume.'],
@@ -42,12 +44,12 @@ const stats = [
       <div class="cards">
         <article class="card dog"><img src={asset(`img/${b.img}.jpg`)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408" loading="lazy"><p><b>{b.persona}.</b> {b.highlight}</p></article>
         <article class="card"><p class="big-num">{b.abv.toFixed(1)}%</p><p><b>{b.style}.</b> {b.blurb}</p></article>
-        <article class="card"><p class="big-num">{b.bu}<small> BU</small></p><p><b>{b.bitterness} bitterness.</b> {b.notes.join(', ')}.</p></article>
+        <article class="card"><p class="big-num">{b.bu}<small> BU</small></p><p><b>{b.bitterness} bitterness.</b> {noteList}</p></article>
       </div>
     </section>
 
     <section class="p-video">
-      <div class="wrap"><VideoBlock name={b.video} label={`Rottweiler ${b.name} style beer being poured`} caption={`${b.style}.`} /></div>
+      <div class="wrap"><VideoBlock name={b.video} label={`A beer like Rottweiler ${b.name} being poured`} caption={`${b.style}.`} /></div>
     </section>
 
     <section class="p-statement">
