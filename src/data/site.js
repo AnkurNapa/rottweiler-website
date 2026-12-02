@@ -12,9 +12,9 @@ export const contact = {
 export const gaId = 'G-1ZHW47YJDC';
 
 export const sections = [
-  { id: 'story', label: 'Our story' },
   { id: 'finder', label: 'Pick your dog' },
   { id: 'pack', label: 'The pack' },
+  { id: 'story', label: 'Our story' },
   { id: 'taste', label: 'Taste map' },
   { id: 'trade', label: 'Trade' },
 ];

@@ -736,3 +736,17 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .cards { padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)); scroll-padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)) }
 @media (min-width: 881px) { .hero .chips { flex-wrap: nowrap; width: max-content } }
 @media (max-width: 380px) { .chart svg { min-width: 0 } .chart text { font-size: 19px } .chart .lbl { font-size: 20px } }
+
+/* Page template rules, 2 Dec 2026, in the site's own fonts.
+   Every section title is one H2 size. Bigger type is kept on purpose only for statements:
+   the hero, "Calm until it matters", "Poured slow" and each beer page's tagline. */
+#finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 52px; line-height: 1.04; letter-spacing: -.035em }
+@media (max-width: 680px) {
+  #finder-h, #pack-h, #story-h, #gallery-h, #taste-h, #guard-h, #trade-h, #hl, #specs-h { font-size: 34px }
+}
+.btn { font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; min-height: 48px; border-radius: 980px }
+/* One background on beer pages: black throughout, soft lines where sections meet. */
+.p-highlights, .p-pack { background: #000; border-top: 1px solid #1f1f1f }
+footer .legal-links { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap }
+footer .legal-links a { color: var(--muted); text-decoration: none }
+footer .legal-links a:hover { color: var(--cream) }
