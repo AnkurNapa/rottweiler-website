@@ -14,7 +14,7 @@ const { beer: b } = Astro.props;
 const others = beers.filter((x) => x.id !== b.id);
 // Tasting notes are tags, some adjectives and some nouns, so they read as a list, not a sentence.
 const noteList = b.notes.join(' · ');
-const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler' };
+const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler', pint: 'a straight pint glass' };
 const stats = [
   [`${b.abv.toFixed(1)}%`, 'alcohol by volume.'],
   [`${b.bu}`, `bitterness units. ${b.bitterness} on the tongue.`],

@@ -17,8 +17,8 @@
       "Medium-dry finish"
     ],
     "map": [
-      -60,
-      -10,
+      -20,
+      -58,
       "end"
     ],
     "theme": {
@@ -61,8 +61,8 @@
       "Bone-dry finish"
     ],
     "map": [
-      60,
-      -60,
+      62,
+      -4,
       "start"
     ],
     "theme": {
@@ -130,6 +130,50 @@
     "highlight": "Citrus, tropical fruit and resin, then a clean bitter finish.",
     "glass": "tulip",
     "video": "pour-ipa"
+  },
+  {
+    "id": "stout",
+    "img": "watch",
+    "persona": "The Night Watch",
+    "name": "Stout",
+    "style": "Dry stout",
+    "abv": 5.5,
+    "bu": 32,
+    "ebc": 70,
+    "colour": "#8c8c8c",
+    "blurb": "The one who stays up. Dark and smooth, with roasted malt, coffee and dark chocolate, then a clean dry finish.",
+    "notes": [
+      "Roasted malt",
+      "Coffee",
+      "Dark chocolate",
+      "Dry finish"
+    ],
+    "map": [
+      50,
+      -8,
+      "start"
+    ],
+    "theme": {
+      "surface": "#0a0a0a",
+      "surface2": "#161616",
+      "text": "#f5f5f5",
+      "muted": "#a8a8a8",
+      "line": "#2e2e2e",
+      "label": "#d6d6d6",
+      "accent": "#ffffff"
+    },
+    "occasion": "After dark, with a slow-cooked curry or a square of dark chocolate.",
+    "bitterness": "Medium",
+    "colourWord": "Near black",
+    "beer": "#7a7a7a",
+    "slug": "stout",
+    "tagline": [
+      "Dark coat.",
+      "Calm finish."
+    ],
+    "highlight": "Roasted malt, coffee and dark chocolate under a creamy head.",
+    "glass": "pint",
+    "video": "pour-stout"
   },
   {
     "id": "wit",

@@ -13,7 +13,7 @@ const ACTION = sections.find((s) => s.id === 'finder');
 const items = sections.filter((s) => s !== ACTION);
 const beerLinks = beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` }));
 const cols = [
-  { head: 'Which one is yours?', links: [[to('finder'), 'Pick your dog'], [to('taste'), 'Taste map'], [to('pack'), 'Meet all four']] },
+  { head: 'Which one is yours?', links: [[to('finder'), 'Pick your dog'], [to('taste'), 'Taste map'], [to('pack'), 'Meet all five']] },
   { head: 'For the trade', links: [[to('trade'), 'Pubs, bars and shops']] },
 ];
 ---

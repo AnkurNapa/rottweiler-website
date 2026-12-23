@@ -9,11 +9,11 @@ import { asset } from '../data/site.js';
     <div class="txt">
       <div class="eyebrow rule">Est. 2026</div>
       <h1 id="hero-h">Loyal to the <i>last drop.</i></h1>
-      <p class="lead">Four beers. Four Rottweilers. One of them is yours.</p>
+      <p class="lead">Five beers. Five Rottweilers. One of them is yours.</p>
       <div class="btns">
         <a class="btn solid" href="#pack">Meet the beers <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <ul class="chips" aria-label="The four beers">
+      <ul class="chips" aria-label="The five beers">
         {beers.map((b) => (
           <li><a href={`#beer-${b.id}`} style={`--c:${b.beer}`}><i aria-hidden="true"></i>{b.name} <b>{b.abv.toFixed(1)}%</b></a></li>
         ))}

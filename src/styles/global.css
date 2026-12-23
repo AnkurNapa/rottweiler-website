@@ -531,7 +531,8 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .p-specs dd { margin: 0; font-size: 19px }
 .p-pack { padding: 96px 0 120px; background: #0d0d0d }
 .p-pack h2 { font-size: clamp(32px, 4vw, 48px); margin: 0 0 48px }
-.p-others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+.p-others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px }
+@media (max-width: 1080px) { .p-others { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 .p-others a { display: grid; justify-items: center; gap: 6px; color: #f5f5f5; text-decoration: none; padding: 24px; border-radius: 28px; transition: background .3s }
 .p-others a:hover { background: #1a1a1a }
 .p-others span { color: #a8a8a8; font-size: 15px }
@@ -735,7 +736,7 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .gate .dob legend { margin-bottom: 12px }
 .product .wrap { max-width: 1200px }
 .cards { padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)); scroll-padding-inline: max(20px, calc((100vw - 1200px) / 2 + 20px)) }
-@media (min-width: 881px) { .hero .chips { flex-wrap: nowrap; width: max-content } }
+@media (min-width: 881px) { .hero .chips { max-width: 500px } }
 @media (max-width: 380px) { .chart svg { min-width: 0 } .chart text { font-size: 19px } .chart .lbl { font-size: 20px } }
 
 /* Page template rules, 2 Dec 2026.
@@ -753,7 +754,7 @@ footer .legal-links a { color: var(--muted); text-decoration: none }
 footer .legal-links a:hover { color: var(--cream) }
 
 /* Header and footer, 2 Dec 2026: one action button on the right (sitemap rule), readable menu text,
-   the four beers in the phone menu and one menu on every page. */
+   the five beers in the phone menu and one menu on every page. */
 nav.top ul { margin-left: auto; gap: 28px }
 nav.top ul a { font-size: 15px; letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 6px }
 nav.top .chev { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .25s }
