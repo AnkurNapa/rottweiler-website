@@ -54,10 +54,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         } catch (e) {}
       </script>
     )}
-    {Astro.url.pathname === import.meta.env.BASE_URL && <link rel="preload" href={asset('img/hero-dog.png')} as="image" fetchpriority="high">}
+    {Astro.url.pathname === import.meta.env.BASE_URL && <link rel="preload" href={asset('img/hero-dog.webp')} as="image" fetchpriority="high">}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+    <!-- Loaded without blocking: the system font shows until Inter arrives. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap"></noscript>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Brewery',

@@ -1,5 +1,5 @@
 ---
-import { asset } from '../data/site.js';
+import { asset, dogImg } from '../data/site.js';
 import Glass from './Glass.astro';
 
 const { beer: b } = Astro.props;
@@ -11,7 +11,7 @@ const band = `--c:${b.colour};--ink:${t.surface};--ink-2:${t.surface2};--cream:$
 <article class="beer" id={`beer-${b.id}`} style={band}>
   <div class="wrap beer-in">
     <div class="pic">
-      <img src={asset(`img/${b.img}.jpg`)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408">
+      <img {...dogImg(b.img)} loading="lazy" alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408">
       <div class="seal" aria-hidden="true"><b>{b.abv.toFixed(1)}</b><span>% ABV</span></div>
     </div>
     <div class="info">

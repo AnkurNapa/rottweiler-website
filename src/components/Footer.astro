@@ -18,11 +18,11 @@ const home = asset('');
         <p class="tag">Five beers with the heart of a Rottweiler. One written standard for every batch.</p>
       </div>
       <div>
-        <h4>The beers</h4>
+        <h3>The beers</h3>
         <ul class="foot-beers">{beers.map((b) => <li><a href={asset(`beers/${b.slug}/`)}>{b.name}<small>{b.persona} · {b.abv.toFixed(1)}%</small></a></li>)}</ul>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h3>Explore</h3>
         <ul>
           <li><a href={`${home}#pack`}>The pack</a></li>
           <li><a href={`${home}#guard`}>For those who serve</a></li>

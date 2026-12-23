@@ -95,8 +95,32 @@ const quiz = document.getElementById('quiz');
 const match = document.getElementById('match');
 if (quiz && match) {
   const cards = [...match.querySelectorAll('.match-card')];
+  // Phones show one question at a time. The other fieldsets are disabled, which hides them (CSS) and
+  // skips their required check; :checked still finds their answers on submit.
+  const steps = [...quiz.querySelectorAll('fieldset')];
+  const label = quiz.querySelector('.q-label');
+  const back = quiz.querySelector('.quiz-back');
+  const phone = matchMedia('(max-width: 880px)');
+  let step = 0;
+  const show = (i, focus = false) => {
+    step = i;
+    quiz.classList.toggle('step', phone.matches);
+    steps.forEach((f, k) => { f.disabled = phone.matches && k !== i; });
+    back.hidden = !phone.matches || i === 0;
+    label.textContent = phone.matches && i < steps.length - 1 ? 'Next' : 'Find my dog';
+    if (focus) steps[i].querySelector('legend').focus({ preventScroll: true });
+  };
+  show(0);
+  phone.addEventListener('change', () => show(step));
+  back.addEventListener('click', () => show(step - 1, true));
+  // A tap moves on by itself. Arrow keys also fire a click, with detail 0, so keyboard users move on with Next.
+  steps.forEach((f, k) => f.addEventListener('click', (e) => {
+    if (!phone.matches || k === steps.length - 1 || !e.target.closest('label') || !e.detail) return;
+    setTimeout(() => { if (step === k) show(k + 1, true); }, 250);
+  }));
   quiz.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (phone.matches && step < steps.length - 1) { show(step + 1, true); return; }
     const answers = [...quiz.querySelectorAll('input:checked')].map((i) => i.value);
     const id = pickBeer(answers, cards.map((c) => c.dataset.beer));
     cards.forEach((c) => { c.hidden = c.dataset.beer !== id; });
@@ -111,6 +135,7 @@ if (quiz && match) {
     if (!btn) return;
     if (btn.classList.contains('again')) {
       quiz.reset();
+      show(0);
       match.hidden = true;
       quiz.hidden = false;
       quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -155,7 +180,7 @@ document.querySelectorAll('.vblock').forEach((box) => {
 // Gold follows the eye: a Rottweiler photo is full gold at the middle of the screen and fades back to grey
 // as it scrolls away. The CSS filter functions stay in the same order, so every step is a smooth blend.
 // At g = 1 the chain matches the #gold-tint duotone (fitted to within 1.4% on a grey ramp).
-const DOGS = 'img[src*="/img/guardian."], img[src*="/img/runner."], img[src*="/img/bite."], img[src*="/img/sunbather."], img[src*="/img/watch."], img[src*="/img/pub."], img[src*="/gallery/dog-"], .hero-dog';
+const DOGS = 'img[src*="/img/guardian-"], img[src*="/img/runner-"], img[src*="/img/bite-"], img[src*="/img/sunbather-"], img[src*="/img/watch-"], img[src*="/img/pub."], img[src*="/gallery/dog-"], .hero-dog';
 const OUTLINE = ' drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,255,255,.18))';
 const goldFilter = (g) => `grayscale(1) brightness(${(1 - 0.3 * g).toFixed(3)}) sepia(${g.toFixed(3)}) saturate(${(1 + 1.25 * g).toFixed(3)}) hue-rotate(${(-2 * g).toFixed(2)}deg) brightness(${(1 - 0.1 * g).toFixed(3)}) contrast(${(1.06 - 0.11 * g).toFixed(3)})`;
 const dogs = [...document.querySelectorAll(DOGS)];

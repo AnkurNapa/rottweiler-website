@@ -1,6 +1,6 @@
 ---
 import beers from '../data/beers.json';
-import { asset } from '../data/site.js';
+import { dogImg } from '../data/site.js';
 
 // Each answer awards points to beers as "id:points". The last question counts double because it asks about taste directly.
 const questions = [
@@ -36,7 +36,7 @@ const questions = [
     <form class="quiz" id="quiz">
       {questions.map((item, qi) => (
         <fieldset>
-          <legend><span>{qi + 1} of {questions.length}</span>{item.q}</legend>
+          <legend tabindex="-1"><span>{qi + 1} of {questions.length}</span>{item.q}</legend>
           <div class="opts">
             {item.a.map(([label, score], ai) => (
               <label><input type="radio" name={`q${qi}`} id={`q${qi}a${ai}`} value={score} required /><span>{label}</span></label>
@@ -44,12 +44,13 @@ const questions = [
           </div>
         </fieldset>
       ))}
-      <button class="btn solid" type="submit">Find my dog <span aria-hidden="true">&rarr;</span></button>
+      <button class="btn solid" type="submit"><span class="q-label">Find my dog</span> <span aria-hidden="true">&rarr;</span></button>
+      <button class="link quiz-back" type="button" hidden>Back</button>
     </form>
     <div class="match" id="match" hidden aria-live="polite">
       {beers.map((b) => (
         <article class="match-card" data-beer={b.id} hidden style={`--c:${b.colour}`}>
-          <img src={asset(`img/${b.img}.jpg`)} alt={b.persona} width="1136" height="1408" loading="lazy" />
+          <img {...dogImg(b.img)} alt={b.persona} width="1136" height="1408" loading="lazy" />
           <div>
             <div class="eyebrow">Your dog is</div>
             <h3 tabindex="-1">{b.persona}</h3>

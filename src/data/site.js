@@ -1,6 +1,13 @@
 // Prefixes a public file with the deploy base, so paths work on a GitHub Pages project URL and on a custom domain.
 export const asset = (path) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
+// Dog portraits come in two WebP sizes; the JPG in public/img is the master they are made from.
+export const dogImg = (name) => ({
+  src: asset(`img/${name}-1136.webp`),
+  srcset: `${asset(`img/${name}-640.webp`)} 640w, ${asset(`img/${name}-1136.webp`)} 1136w`,
+  sizes: '(max-width: 680px) 82vw, 480px',
+});
+
 export const contact = {
   phone: '+91 83909 69155',
   office: "G-12 Ground Floor, Gera's Greenville, Viman Nagar, Pune 411014",
@@ -15,8 +22,8 @@ export const gaId = 'G-1ZHW47YJDC';
 export const YOUTUBE = 'https://www.youtube.com/@rottweilerbeer';
 
 export const sections = [
-  { id: 'finder', label: 'Pick your dog' },
   { id: 'pack', label: 'The pack' },
+  { id: 'finder', label: 'Pick your dog' },
   { id: 'story', label: 'Our story' },
   { id: 'taste', label: 'Taste map' },
   { id: 'trade', label: 'Trade' },

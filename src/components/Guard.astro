@@ -1,9 +1,9 @@
 ---
-import { asset } from '../data/site.js';
+import { dogImg } from '../data/site.js';
 ---
 <section class="sec guard" id="guard" aria-labelledby="guard-h">
   <div class="wrap">
-    <figure><img src={asset('img/watch.jpg')} alt="A Rottweiler sitting watchful on a stone step at dusk" width="1136" height="1408" loading="lazy"></figure>
+    <figure><img {...dogImg('watch')} alt="A Rottweiler sitting watchful on a stone step at dusk" width="1136" height="1408" loading="lazy"></figure>
     <div>
       <div class="eyebrow rule">For those who serve</div>
       <h2 id="guard-h">For the ones who <em class="g">keep watch.</em></h2>

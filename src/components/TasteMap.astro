@@ -40,7 +40,7 @@ const marks = beers.map((b) => {
             <line x1={m.cx} y1={m.cy} x2={m.px} y2={m.py} stroke={m.beer} stroke-opacity=".8" />
             <circle cx={m.cx} cy={m.cy} r="6" fill={m.beer} />
             <circle class="avatar-bg" cx={m.px} cy={m.py} r="20" />
-            <image href={asset(`img/${m.img}.jpg`)} x={m.px - 20} y={m.py - 26} width="40" height="50" preserveAspectRatio="xMidYMid slice" clip-path={`url(#cp-${m.id})`} />
+            <image href={asset(`img/${m.img}-640.webp`)} x={m.px - 20} y={m.py - 26} width="40" height="50" preserveAspectRatio="xMidYMid slice" clip-path={`url(#cp-${m.id})`} />
             <circle cx={m.px} cy={m.py} r="21" fill="none" stroke={m.beer} stroke-width="2.5" />
             <text class="lbl" x={m.tx} y={m.py - 2} text-anchor={m.anchor}>{m.persona.toUpperCase()}</text>
             <text class="sub" x={m.tx} y={m.py + 13} text-anchor={m.anchor}>{m.name} · {m.abv.toFixed(1)}% · {m.bu} BU</text>

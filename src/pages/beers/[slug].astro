@@ -5,7 +5,7 @@ import VideoBlock from '../../components/VideoBlock.astro';
 import Footer from '../../components/Footer.astro';
 import Nav from '../../components/Nav.astro';
 import beers from '../../data/beers.json';
-import { asset } from '../../data/site.js';
+import { asset, dogImg } from '../../data/site.js';
 
 export function getStaticPaths() {
   return beers.map((beer) => ({ params: { slug: beer.slug }, props: { beer } }));
@@ -42,7 +42,7 @@ const stats = [
     <section class="p-highlights" aria-labelledby="hl">
       <div class="wrap"><h2 id="hl">Get the highlights.</h2></div>
       <div class="cards">
-        <article class="card dog"><img src={asset(`img/${b.img}.jpg`)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408" loading="lazy"><p><b>{b.persona}.</b> {b.highlight}</p></article>
+        <article class="card dog"><img {...dogImg(b.img)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408" loading="lazy"><p><b>{b.persona}.</b> {b.highlight}</p></article>
         <article class="card"><p class="big-num">{b.abv.toFixed(1)}%</p><p><b>{b.style}.</b> {b.blurb}</p></article>
         <article class="card"><p class="big-num">{b.bu}<small> BU</small></p><p><b>{b.bitterness} bitterness.</b> {noteList}</p></article>
       </div>
