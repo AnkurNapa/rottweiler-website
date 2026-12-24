@@ -15,10 +15,6 @@ const others = beers.filter((x) => x.id !== b.id);
 // Tasting notes are tags, some adjectives and some nouns, so they read as a list, not a sentence.
 const noteList = b.notes.join(' · ');
 const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler', pint: 'a straight pint glass' };
-const stats = [
-  [`${b.abv.toFixed(1)}%`, 'alcohol by volume.'],
-  [`${b.bu}`, `bitterness units. ${b.bitterness} on the tongue.`],
-];
 ---
 <Base title={`Rottweiler ${b.name} · ${b.tagline.join(' ')}`} description={`${b.persona}. ${b.blurb}`}>
   <AgeGate />
@@ -36,7 +32,12 @@ const stats = [
       <p class="p-kicker">{b.persona}</p>
       <h1>Rottweiler {b.name}</h1>
       <p class="p-tag"><span>{b.tagline[0]}</span> <span class="grad">{b.tagline[1]}</span></p>
-      <div class="p-can"><img class="shot" src={asset(`img/glass/${b.id}.jpg`)} alt={`Rottweiler ${b.name} in ${GLASS[b.glass]}, with the standing Rottweiler badge etched on the glass`} width="900" height="1170" fetchpriority="high" /></div>
+      <div class="p-stage">
+      <div class="p-can"><img class="p-bottle" src={asset(`img/bottle/${b.id}.webp`)} alt={`Rottweiler ${b.name} bottle with a black and gold label showing ${b.persona}, ${b.abv.toFixed(1)}% ABV`} width="900" height="1500" fetchpriority="high" /></div>
+      <p class="p-abv"><b>{b.abv.toFixed(1)}%</b><span>alcohol by volume</span></p>
+      <ul class="p-facts"><li><b>{b.bitterness}</b> bitterness</li><li><b>{b.colourWord}</b> in colour</li><li>Best in <b>{GLASS[b.glass]}</b></li></ul>
+      </div>
+      <p class="p-preview">Design preview. The final bottle may look different.</p>
     </section>
 
     <section class="p-highlights" aria-labelledby="hl">
@@ -62,20 +63,15 @@ const stats = [
     <section class="p-taste" id="taste" aria-labelledby="taste-h">
       <div class="wrap">
         <div class="p-glass">
-          <img class="shot-detail" src={asset(`img/glass/${b.id}-detail.jpg`)} alt="" width="600" height="677" loading="lazy" />
+          <img class="taste-bottle" src={asset(`img/bottle/${b.id}-cut.webp`)} alt="" width="320" height="1151" loading="lazy" />
         </div>
         <div>
           <h2 id="taste-h">How it tastes.</h2>
           <ul class="p-notes">{b.notes.map((n) => <li>{n}</li>)}</ul>
           <p><b>Best for.</b> {b.occasion}</p>
+          <p><b>On the plate.</b> {b.dish}</p>
           <p><b>Colour.</b> {b.colourWord}.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="p-stats" aria-label="By the numbers">
-      <div class="wrap">
-        {stats.map(([n, l]) => <div><p class="big-num">{n}</p><p>{l}</p></div>)}
       </div>
     </section>
 
@@ -84,10 +80,11 @@ const stats = [
         <h2 id="specs-h">At a glance.</h2>
         <dl>
           <div><dt>Style</dt><dd>{b.style}</dd></div>
-          <div><dt>Alcohol</dt><dd>{b.abv.toFixed(1)}% ABV</dd></div>
-          <div><dt>Bitterness</dt><dd>{b.bitterness} · {b.bu} BU</dd></div>
+          <div><dt>Alcohol</dt><dd>{b.abv.toFixed(1)}% ABV<i class="bar" style={`--v:${b.abv / 10}`} aria-hidden="true"></i></dd></div>
+          <div><dt>Bitterness</dt><dd>{b.bitterness} · {b.bu} BU<i class="bar" style={`--v:${b.bu / 60}`} aria-hidden="true"></i></dd></div>
           <div><dt>Colour</dt><dd>{b.colourWord}</dd></div>
         </dl>
+        <p class="bar-note">The bars use the same scale on every beer, so you can compare them.</p>
       </div>
     </section>
 
@@ -97,7 +94,7 @@ const stats = [
         <div class="p-others">
           {others.map((o) => (
             <a href={asset(`beers/${o.slug}/`)}>
-              <img class="shot-sm" src={asset(`img/glass/${o.id}.jpg`)} alt="" width="900" height="1170" loading="lazy" />
+              <img class="shot-sm" src={asset(`img/bottle/${o.id}-cut.webp`)} alt="" width="320" height="1151" loading="lazy" />
               <b>Rottweiler {o.name}</b>
               <span>{o.persona} · {o.abv.toFixed(1)}%</span>
               <span class="more">Learn more &rsaquo;</span>

@@ -15,7 +15,7 @@ import { asset } from '../data/site.js';
       </div>
       <ul class="chips" aria-label="The five beers">
         {beers.map((b) => (
-          <li><a href={`#beer-${b.id}`} style={`--c:${b.beer}`}><i aria-hidden="true"></i>{b.name} <b>{b.abv.toFixed(1)}%</b></a></li>
+          <li><a href={asset(`beers/${b.slug}/`)} style={`--c:${b.beer}`}><i aria-hidden="true"></i>{b.name} <b>{b.abv.toFixed(1)}%</b></a></li>
         ))}
       </ul>
     </div>

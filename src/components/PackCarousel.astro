@@ -1,21 +1,19 @@
 ---
 import beers from '../data/beers.json';
 import { asset, dogImg } from '../data/site.js';
-// Phone only: the five beers as a swipeable row of rounded cards, after Apple's "Get the highlights".
+// The range as five tiles: the dog fills the tile and the bottle stands in front, clear of the face.
 ---
-<div class="pack-swipe" aria-label="The five beers">
-  <div class="swipe-track" id="swipe-track">
-    {beers.map((b) => (
-      <a class="swipe-card" href={asset(`beers/${b.slug}/`)}>
-        <img {...dogImg(b.img)} alt="" width="1136" height="1408" loading="lazy" />
-        <div class="swipe-copy">
-          <span class="swipe-persona">{b.persona}</span>
-          <b>Rottweiler {b.name}</b>
-          <span>{b.style} · {b.abv.toFixed(1)}%</span>
-          <span class="swipe-cta">Explore <i aria-hidden="true">+</i></span>
-        </div>
-      </a>
-    ))}
-  </div>
-  <div class="swipe-dots" aria-hidden="true">{beers.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</div>
-</div>
+<ul class="tiles" role="list" aria-label="The five beers">
+  {beers.map((b) => (
+    <li><a class="tile" href={asset(`beers/${b.slug}/`)}>
+      <img class="tile-dog" {...dogImg(b.img)} alt="" width="1136" height="1408" loading="lazy" />
+      <img class="tile-bottle" src={asset(`img/bottle/${b.id}-cut.webp`)} alt="" width="320" height="1151" loading="lazy" />
+      <div class="tile-copy">
+        <span class="tile-persona">{b.persona}</span>
+        <b>{b.name}</b>
+        <span class="tile-line">{b.tagline.join(' ')}</span>
+        <span class="tile-abv">{b.abv.toFixed(1)}%</span>
+      </div>
+    </a></li>
+  ))}
+</ul>

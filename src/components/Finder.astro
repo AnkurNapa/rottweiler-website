@@ -1,6 +1,6 @@
 ---
 import beers from '../data/beers.json';
-import { dogImg } from '../data/site.js';
+import { asset, dogImg } from '../data/site.js';
 
 // Each answer awards points to beers as "id:points". The last question counts double because it asks about taste directly.
 const questions = [
@@ -57,7 +57,7 @@ const questions = [
             <p class="pour-line">Your pour: <b>Rottweiler {b.name}</b> · {b.abv.toFixed(1)}%</p>
             <p>{b.occasion}</p>
             <div class="btns">
-              <a class="btn solid" href={`#beer-${b.id}`}>See the beer</a>
+              <a class="btn solid" href={asset(`beers/${b.slug}/`)}>See the beer</a>
             </div>
             <div class="btns minor">
               <button class="link share" type="button" data-share={`My Rottweiler is ${b.persona}. Which one are you? For adults of legal drinking age.`}>Share my dog</button>

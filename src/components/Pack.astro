@@ -1,6 +1,4 @@
 ---
-import beers from '../data/beers.json';
-import BeerRow from './BeerRow.astro';
 import PackCarousel from './PackCarousel.astro';
 ---
 <section class="sec pack" id="pack" aria-labelledby="pack-h">
@@ -12,4 +10,3 @@ import PackCarousel from './PackCarousel.astro';
     <PackCarousel />
   </div>
 </section>
-{beers.map((beer) => <BeerRow beer={beer} />)}

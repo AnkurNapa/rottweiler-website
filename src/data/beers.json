@@ -21,15 +21,6 @@
       -58,
       "end"
     ],
-    "theme": {
-      "surface": "#0a0a0a",
-      "surface2": "#161616",
-      "text": "#f5f5f5",
-      "muted": "#a8a8a8",
-      "line": "#2e2e2e",
-      "label": "#d6d6d6",
-      "accent": "#ffffff"
-    },
     "occasion": "A long, slow evening with friends, or something off the grill.",
     "bitterness": "Low",
     "colourWord": "Gold",
@@ -41,7 +32,8 @@
     ],
     "highlight": "Full and smooth, with bready malt and no harsh bite.",
     "glass": "mug",
-    "video": "pour-strong"
+    "video": "pour-strong",
+    "dish": "Seekh kebabs, straight off the grill."
   },
   {
     "id": "dry",
@@ -65,15 +57,6 @@
       -4,
       "start"
     ],
-    "theme": {
-      "surface": "#0a0a0a",
-      "surface2": "#161616",
-      "text": "#f5f5f5",
-      "muted": "#a8a8a8",
-      "line": "#2e2e2e",
-      "label": "#d6d6d6",
-      "accent": "#ffffff"
-    },
     "occasion": "Spicy food and hot days. Anything that needs cooling down.",
     "bitterness": "Low",
     "colourWord": "Pale straw",
@@ -85,7 +68,8 @@
     ],
     "highlight": "Light body and a bitterness that snaps off fast.",
     "glass": "pilsner",
-    "video": "pour-dry"
+    "video": "pour-dry",
+    "dish": "Chicken 65, as hot as you like it."
   },
   {
     "id": "ipa",
@@ -109,15 +93,6 @@
       62,
       "start"
     ],
-    "theme": {
-      "surface": "#0a0a0a",
-      "surface2": "#161616",
-      "text": "#f5f5f5",
-      "muted": "#a8a8a8",
-      "line": "#2e2e2e",
-      "label": "#d6d6d6",
-      "accent": "#ffffff"
-    },
     "occasion": "Slow sipping for the hop crowd. Stands up to rich curries.",
     "bitterness": "High",
     "colourWord": "Amber",
@@ -129,7 +104,8 @@
     ],
     "highlight": "Citrus, tropical fruit and resin, then a clean bitter finish.",
     "glass": "tulip",
-    "video": "pour-ipa"
+    "video": "pour-ipa",
+    "dish": "Mutton rogan josh. The hops cut through the richness."
   },
   {
     "id": "stout",
@@ -153,16 +129,7 @@
       -8,
       "start"
     ],
-    "theme": {
-      "surface": "#0a0a0a",
-      "surface2": "#161616",
-      "text": "#f5f5f5",
-      "muted": "#a8a8a8",
-      "line": "#2e2e2e",
-      "label": "#d6d6d6",
-      "accent": "#ffffff"
-    },
-    "occasion": "After dark, with a slow-cooked curry or a square of dark chocolate.",
+    "occasion": "After dark, or with a square of dark chocolate.",
     "bitterness": "Medium",
     "colourWord": "Near black",
     "beer": "#7a7a7a",
@@ -173,7 +140,8 @@
     ],
     "highlight": "Roasted malt, coffee and dark chocolate under a creamy head.",
     "glass": "pint",
-    "video": "pour-stout"
+    "video": "pour-stout",
+    "dish": "Dal makhani, cooked slow and finished with butter."
   },
   {
     "id": "wit",
@@ -198,15 +166,6 @@
       34,
       "start"
     ],
-    "theme": {
-      "surface": "#0a0a0a",
-      "surface2": "#161616",
-      "text": "#f5f5f5",
-      "muted": "#a8a8a8",
-      "line": "#2e2e2e",
-      "label": "#d6d6d6",
-      "accent": "#ffffff"
-    },
     "occasion": "A hot afternoon, light bites and long lunches.",
     "bitterness": "Low",
     "colourWord": "Hazy pale gold",
@@ -218,6 +177,7 @@
     ],
     "highlight": "Coriander and orange peel with a dense white head.",
     "glass": "tumbler",
-    "video": "pour-wit"
+    "video": "pour-wit",
+    "dish": "Butter garlic prawns with a squeeze of lime."
   }
 ]

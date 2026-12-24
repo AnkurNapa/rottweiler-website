@@ -56,13 +56,11 @@ nav.top ul a:hover, nav.top ul a[aria-current="true"] { color: #fff; box-shadow:
 .eyebrow.rule { display: block }
 
 /* tiles and pills */
-.pic, .story figure img, .guard figure img, .founder img { border-radius: 28px; overflow: hidden }
+.story figure img, .guard figure img, .founder img { border-radius: 28px; overflow: hidden }
 .story figure::before { display: none }
 .guard figure img { border: 0 }
-.pic .persona span { border-radius: 980px; padding: 7px 12px }
-.seal { border: 0; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px) }
-.specs { border: 0; background: var(--ink-2); border-radius: 18px; overflow: hidden }
-.notes li, .opts span { border-radius: 980px }
+
+.opts span { border-radius: 980px }
 .row, .match-card, .chart, .join, .quiz fieldset { border-radius: 22px }
 .row { border: 0; background: var(--ink-2) }
 .row button { border-radius: 980px }
@@ -74,7 +72,7 @@ nav.top ul a:hover, nav.top ul a[aria-current="true"] { color: #fff; box-shadow:
 /* touch and hover feel */
 .btn, .pill { transition: transform .3s var(--ease), background .25s, color .25s, opacity .25s }
 .btn:active, .pill:active { transform: scale(.97) }
-.match-card, .j-card, .j-lead, .p-others a, .swipe-card { transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .3s }
+.match-card, .j-card, .j-lead, .p-others a { transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .3s }
 .match-card:hover, .j-card:hover, .j-lead:hover, .p-others a:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .9) }
 
 /* scroll reveal: sections rise and settle, only once the script has marked the page */

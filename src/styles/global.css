@@ -79,29 +79,10 @@ section { scroll-margin-top: 72px }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 72px) }
 .head h2 { font-family: var(--serif); font-size: clamp(40px, 6vw, 76px); line-height: 1; margin-top: 14px }
 .head p { color: var(--muted); max-width: 26em; margin: 0 }
-.beer-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; padding-block: clamp(28px, 4vw, 48px) }
-.beer:nth-child(even) .pic { order: 2 }
-.pic { position: relative; overflow: hidden; background: var(--ink-2) }
-.pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) }
-.beer:hover .pic img { transform: scale(1.04) }
-.pic .persona { position: absolute; left: 18px; bottom: 18px; right: 18px; display: flex; justify-content: space-between; align-items: end; gap: 12px }
-.pic .persona span { font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 7px 10px }
-.pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent 35%); pointer-events: none }
-.pic .persona { z-index: 1 }
-.info .char { font-family: var(--serif); font-style: italic; color: var(--gold-hi); font-size: clamp(22px, 2.4vw, 28px) }
-.info h3 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; margin: 6px 0 8px }
-.info .style { font: 500 13px/1.4 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
-.info p { color: var(--muted); max-width: 32em; margin: 18px 0 22px }
-.glassrow { display: flex; gap: 22px; align-items: center; flex-wrap: wrap }
+
 .mini { width: 46px; height: 74px; flex: none; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(180deg, #f4f4f4 0 18%, var(--c) 18% 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15) }
 .mini.hazy { filter: saturate(.8) brightness(1.06) }
-.specs { display: flex; gap: 0; border: 1px solid var(--line); flex-wrap: wrap }
-.specs div { padding: 10px 16px; min-width: 76px }
-.specs div + div { border-left: 1px solid var(--line) }
-.specs b { display: block; font: 500 22px/1.1 var(--mono); font-variant-numeric: tabular-nums }
-.specs span { font: 400 10px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
-.notes { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 20px 0 0; list-style: none }
-.notes li { font-size: 13px; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)) }
+
 .flag { margin-top: 14px; font: 400 12px/1.4 var(--mono); color: var(--gold); letter-spacing: .06em }
 
 /* map */
@@ -166,12 +147,7 @@ nav.top ul a[aria-current="true"] { color: var(--gold-hi); box-shadow: 0 1px 0 v
 .quote .orn { display: flex; align-items: center; gap: 18px; color: var(--gold) }
 .quote .orn::before, .quote .orn::after { content: ""; width: 72px; height: 1px; background: currentColor }
 .quote cite { font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-style: normal }
-.seal { position: absolute; top: 18px; right: 18px; z-index: 1; width: 88px; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; background: color-mix(in srgb, var(--ink) 78%, transparent); backdrop-filter: blur(4px); border: 1px solid var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 60%, transparent), 0 0 0 5px color-mix(in srgb, var(--gold) 45%, transparent) }
-.seal b { font: 500 24px/1 var(--mono); color: var(--gold-hi) }
-.seal span { font: 500 9px/1 var(--mono); letter-spacing: .22em; color: var(--muted); margin-top: 4px }
-.pic img { transform: scale(1.06) }
-.beer.seen .pic img { transform: scale(1) }
-.beer.seen:hover .pic img { transform: scale(1.03) }
+
 .pint { position: relative; width: 52px; height: 92px; flex: none; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(180deg, #f4f4f4 0 15%, #e7e7e7 15% 18%, var(--c) 18%, color-mix(in srgb, var(--c) 72%, #000) 100%) }
 .pint::after { content: ""; position: absolute; top: 20%; bottom: 6%; left: 22%; width: 5px; border-radius: 3px; background: rgba(255,255,255,.28) }
 .pint.hazy { filter: saturate(.8) brightness(1.06) }
@@ -194,8 +170,8 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
   .hero .wrap { min-height: 0; padding-block: min(62vw, 430px) 52px }
   footer .grid { grid-template-columns: 1fr 1fr }
   footer .grid > div:first-child { grid-column: 1 / -1 }
-  .story .wrap, .beer-in, .map .wrap, .trade .wrap { grid-template-columns: 1fr }
-  .beer:nth-child(even) .pic { order: 0 }
+  .story .wrap, .map .wrap, .trade .wrap { grid-template-columns: 1fr }
+
   nav.top ul { display: none }
   .hero::after { background: linear-gradient(180deg, transparent 0, transparent min(36vw, 250px), var(--ink) min(80vw, 560px)) }
   .gate .box { grid-template-columns: 1fr }
@@ -204,12 +180,11 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
 @media (max-width: 480px) {
   .traits { grid-template-columns: 1fr }
   .traits div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 12px }
-  .specs div { min-width: 0; flex: 1; padding: 10px }
-  .specs b { font-size: 18px }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .bg, .ticker div, .cue::after, .pint i { animation: none }
-  .pic img, .beer.seen .pic img { transition: none; transform: none }
+
   html { scroll-behavior: auto }
 }
 .row a.v { color: var(--cream); text-decoration: none }
@@ -218,19 +193,14 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
 /* colour rhythm: dark brand sections, light paper sections and one band per beer in that beer's own colour.
    Sections swap the same tokens, so every component restyles itself: --ink is the surface, --cream the text. */
 .light { --ink: var(--paper); --ink-2: #dddddd; --cream: #161616; --muted: #585858; --line: #c5c5c5; --gold: #707070; --gold-hi: #6f6f6f; background: var(--ink); color: var(--cream) }
-.beer { background: var(--ink); color: var(--cream) }
-.beer-in { padding-block: clamp(56px, 8vw, 104px) }
+
 .pack { padding-bottom: clamp(48px, 6vw, 72px) }
-.pic .persona span { color: #f7f7f7; background: #0e0e0e }
-.seal { background: color-mix(in srgb, #0e0e0e 70%, transparent) }
-.seal b { color: #cbcbcb }
-.seal span { color: #dbdbdb }
+
 .chart .grid-line { stroke: var(--line) }
 .chart .avatar-bg { fill: var(--ink-2) }
 
 /* label facts and occasion on each beer */
-.occasion { margin: 18px 0 0; color: var(--cream) }
-.occasion span { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-right: 8px }
+
 .label { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line) }
 .label div { min-width: 0 }
 .label dt { font: 500 10px/1.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted) }
@@ -322,9 +292,7 @@ html.gate-open { overflow: hidden }
 .menu summary { min-height: 44px; display: flex; align-items: center }
 .menu div a { min-height: 44px }
 .pour { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 10px; color: var(--cream); font-weight: 700; letter-spacing: .06em; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px }
-.specs { display: grid; grid-template-columns: repeat(3, minmax(0, auto)) }
-.specs div { min-width: 0 }
-.specs b { font-size: 18px; white-space: nowrap }
+
 .btn.line { color: var(--cream); border-color: var(--cream); background: transparent; margin-top: 8px }
 .btn.line:hover { background: var(--cream); color: var(--ink) }
 .join { display: grid; gap: 14px; padding: clamp(24px, 4vw, 40px); justify-items: start }
@@ -358,8 +326,7 @@ html.gate-open { overflow: hidden }
   .chart text { font-size: 16px }
   .chart .lbl { font-size: 17px }
   .chart .sub { display: none }
-  .specs { grid-template-columns: 1fr 1fr }
-  .specs div:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line) }
+
 }
 .gate { overflow-y: auto }
 @media (max-width: 880px) {
@@ -383,24 +350,21 @@ img[src*="/img/guardian-"], img[src*="/img/runner-"], img[src*="/img/bite-"], im
 .btn.solid:hover { background: transparent; color: var(--cream) }
 .join .btn.solid { background: #f5f5f5; color: #0a0a0a; border-color: #f5f5f5 }
 .join .btn.solid:hover { background: transparent; color: #f5f5f5 }
-.seal { border-color: #ffffff }
-.seal b { color: #ffffff }
-.pic .persona span { color: #0a0a0a; background: #ffffff }
+
 ::selection { background: #ffffff; color: #0a0a0a }
 .light ::selection { background: #0a0a0a; color: #ffffff }
 
 /* type: condensed brewery display (Big Shoulders) with Figtree body, after the research */
 :root { --sans: 'Figtree', 'Helvetica Neue', Arial, sans-serif; --serif: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; --mono: 'Figtree', 'Helvetica Neue', Arial, sans-serif }
 body { font-family: var(--sans) }
-h1, h2, .quote blockquote, .match-card h3, .join h3, .doc h1, .info h3 { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .92 }
-em.g, .hero h1 i, .quote blockquote i, .info .char { font-style: normal }
-.info .char, .traits b, .quiz legend { font-family: var(--serif); font-weight: 700; text-transform: uppercase; letter-spacing: .03em }
-.info .char { font-size: clamp(20px, 2vw, 24px) }
+h1, h2, .quote blockquote, .match-card h3, .join h3, .doc h1{ font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .92 }
+em.g, .hero h1 i, .quote blockquote i{ font-style: normal }
+.traits b, .quiz legend { font-family: var(--serif); font-weight: 700; text-transform: uppercase; letter-spacing: .03em }
+
 .hero h1 { font-size: clamp(64px, 10vw, 148px); line-height: .86 }
 .lockup b { font-family: var(--serif); font-weight: 900; font-size: 22px; letter-spacing: .12em }
 footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 1px rgba(255,255,255,.35) }
-.eyebrow, .specs span, .label dt, .row .k, .chips b, .seal span, .flag { letter-spacing: .14em }
-.specs b, .seal b { font-family: var(--serif); font-weight: 800; font-size: 24px; letter-spacing: .02em }
+.eyebrow, .label dt, .row .k, .chips b, .flag { letter-spacing: .14em }
 
 /* hero: gold tinted cutout outlined in white so the dog pops off the black */
 .hero .bg { display: none }
@@ -417,22 +381,12 @@ footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 
 .hero .wrap { position: relative; z-index: 2 }
 
 /* the glass: the one place colour lives, because it is the beer */
-.glass { width: 64px; height: 120px; flex: none; overflow: visible }
-.glass .rim { fill: none; stroke: var(--cream); stroke-width: 1.6; stroke-linejoin: round }
-.glass .shine { stroke: rgba(255,255,255,.45); stroke-width: 2.5; stroke-linecap: round }
-.glass .foam { fill: #fbfaf5; opacity: 0; transition: opacity .6s ease 1.3s }
-.glass .liquid { transform: translateY(96px); transition: transform 1.6s cubic-bezier(.25,.8,.25,1) .15s }
-.glass.hazy .liquid rect { filter: saturate(.85) }
-.glass .fizz { fill: rgba(255,255,255,.75); animation: fizz-up 2.6s linear infinite; transform-box: fill-box }
+
 @keyframes fizz-up { from { transform: translateY(0); opacity: .9 } to { transform: translateY(-78px); opacity: 0 } }
-.beer.seen .glass .liquid { transform: translateY(0) }
-.beer.seen .glass .foam { opacity: 1 }
-.beer:hover .glass .liquid { transform: translateY(-2px) }
-.glassrow { gap: 26px }
+
 @media (prefers-reduced-motion: reduce) {
-  .glass .liquid { transform: none; transition: none }
-  .glass .foam { opacity: 1; transition: none }
-  .glass .fizz, .hero-dog { animation: none }
+
+  .hero-dog { animation: none }
 }
 @media (max-width: 880px) {
   .hero-dog { right: 50%; transform: translateX(calc(50% - 48px)) scaleX(-1); height: min(78vw, 440px); bottom: auto; top: 70px; animation: none }
@@ -447,27 +401,21 @@ footer .big { font-family: var(--serif); font-weight: 900; -webkit-text-stroke: 
   --mono: var(--sans);
 }
 body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em }
-h1, h2, .quote blockquote, .match-card h3, .join h3, .doc h1, .info h3, .info .char, .traits b, .quiz legend, .specs b, .seal b, .lockup b, footer .big {
+h1, h2, .quote blockquote, .match-card h3, .join h3, .doc h1, .traits b, .quiz legend, .lockup b, footer .big {
   font-family: var(--serif); text-transform: none; font-weight: 600; letter-spacing: -.028em; line-height: 1.04 }
 .hero h1 { font-size: clamp(56px, 8.4vw, 128px); line-height: .98; letter-spacing: -.045em }
 .lockup b { font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: 18px }
 footer .big { font-weight: 700; text-transform: uppercase; letter-spacing: -.02em }
 .eyebrow { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 15px; color: var(--muted) }
 .eyebrow.rule::before { display: none }
-.info h3 { font-size: clamp(36px, 4.4vw, 56px) }
-.info .char { font-size: 21px; color: var(--muted) }
-.specs b { font-size: 22px }
-.label dt, .row .k, .specs span, .seal span, .flag, .occasion span, .quiz legend span { letter-spacing: .02em; text-transform: none; font-weight: 500 }
+
+.label dt, .row .k, .flag, .quiz legend span { letter-spacing: .02em; text-transform: none; font-weight: 500 }
 .btn { border-radius: 980px; letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 16px; padding: 13px 24px }
 .nav-join { border-radius: 980px; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 14px }
 nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 20px; border-radius: 980px; background: #f5f5f5; color: #0a0a0a; text-decoration: none; font-weight: 500; font-size: 15px }
-.light .pill, .beer[style*="--ink:#f5f5f5"] .pill { background: #0a0a0a; color: #f5f5f5 }
+.light .pill{ background: #0a0a0a; color: #f5f5f5 }
 .pill:hover { opacity: .85 }
-.row-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px }
-.row-links .pour { margin: 0 }
-.p-taste.seen .glass .liquid { transform: translateY(0) }
-.p-taste.seen .glass .foam { opacity: 1 }
 
 /* product pages, after apple.com/ipad-pro */
 .pnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: rgba(10,10,10,.78); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #262626 }
@@ -513,16 +461,12 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .p-taste { padding: 40px 0 120px; text-align: left }
 .p-taste .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 64px; align-items: center }
 .p-glass { display: grid; place-items: center; min-height: 420px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--beer) 22%, transparent), transparent 60%) }
-.glass.big { width: 180px; height: 340px }
-.glass.big .rim { stroke: #f5f5f5; stroke-width: 1 }
+
 .p-taste h2 { font-size: clamp(36px, 4.4vw, 56px); margin: 0 0 20px }
 .p-taste p { color: #a8a8a8; font-size: 19px }
 .p-taste p b { color: #f5f5f5 }
 .p-notes { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 10px }
 .p-notes li { padding: 8px 16px; border-radius: 980px; border: 1px solid #333; font-size: 15px }
-.p-stats { border-top: 1px solid #262626; border-bottom: 1px solid #262626; padding: 80px 0 }
-.p-stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; text-align: left }
-.p-stats p { margin: 8px 0 0; color: #a8a8a8; font-size: 17px }
 .p-specs { padding: 100px 0; text-align: left }
 .p-specs h2 { font-size: clamp(36px, 4.4vw, 56px); margin: 0 0 32px }
 .p-specs dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px }
@@ -539,9 +483,8 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .p-others .more { color: #f5f5f5 }
 @media (max-width: 760px) {
   .pnav-links a:not(.pill) { display: none }
-  .p-taste .wrap, .p-stats .wrap, .p-specs dl, .p-others { grid-template-columns: 1fr }
-  .p-stats .wrap { grid-template-columns: 1fr 1fr }
-  .glass.big { width: 130px; height: 245px }
+  .p-taste .wrap, .p-specs dl, .p-others { grid-template-columns: 1fr }
+
   .p-glass { min-height: 300px }
 }
 .chips a { border-radius: 980px }
@@ -550,29 +493,11 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .join { grid-template-columns: 1fr; align-items: start; align-content: start }
 
 /* shaped glassware: white line icon, filled once with the beer colour when the section scrolls in */
-.glassware { margin: 0; display: grid; justify-items: center; gap: 8px; flex: none }
-.glassware svg { width: 72px; height: 126px; overflow: visible }
-.glassware-lg svg { width: 190px; height: 332px }
-.glassware .line { fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
-.glassware-lg .line { stroke-width: 1.4 }
-.product .glassware .line { stroke: #f5f5f5 }
-.glassware .faint { opacity: .45 }
-.glassware .foam { fill: #fbfaf5 }
-.glassware .fill { transform-box: fill-box; transform: translateY(100%); transition: transform 1.8s cubic-bezier(.25,.8,.25,1) .2s }
-.beer.seen .glassware .fill, .p-taste.seen .glassware .fill { transform: translateY(0) }
-.glassware figcaption { font-size: 12px; color: var(--muted); text-align: center; max-width: 9em; line-height: 1.3 }
-.product .glassware figcaption { color: #a8a8a8; font-size: 14px; max-width: none }
-@media (prefers-reduced-motion: reduce) { .glassware .fill { transform: none; transition: none } }
-@media (max-width: 760px) { .glassware-lg svg { width: 140px; height: 245px } }
-.glassware .faint { opacity: .3; stroke-width: 1.2 }
+
 /* glass icons: outline only, shorter */
-.glassware svg { width: 46px; height: 80px }
-.glassware-lg svg { width: 120px; height: 210px }
-.glassware .line { stroke-width: 2.4 }
-.glassware-lg .line { stroke-width: 1.8 }
+
 .p-glass { background: none; min-height: 300px }
 .p-glass .shot-detail { width: min(100%, 460px); height: auto; mix-blend-mode: screen }
-@media (max-width: 760px) { .glassware-lg svg { width: 96px; height: 168px } }
 
 /* journal */
 .journal { background: #0a0a0a; color: #f5f5f5; padding-bottom: 96px }
@@ -610,8 +535,7 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .post-beers h2 { font-size: 30px; margin: 0 0 32px }
 .post-beer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px }
 .post-beer-row a { display: grid; justify-items: center; gap: 6px; color: #f5f5f5; text-decoration: none }
-.post-beer-row .glassware .line { stroke: #f5f5f5 }
-.post-beer-row .glassware figcaption { display: none }
+
 .post-beer-row span { color: #a8a8a8; font-size: 14px }
 @media (max-width: 760px) { .j-lead, .j-grid { grid-template-columns: 1fr } }
 
@@ -634,7 +558,6 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .consent .link { color: #d6d6d6; font-size: 14px }
 
 /* phone: Apple-site character (slim bar, black, rounded cards, swipe rows, floating pills) */
-.pack-swipe { display: none }
 @media (max-width: 760px) {
   body { font-size: 17px }
   nav.top .wrap { padding-block: 6px; min-height: 48px }
@@ -654,25 +577,8 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
   .story figure::before { display: none }
   .btn, .pill { min-height: 44px }
 
-  /* the long beer bands give way to a swipeable row; full detail lives on each beer page */
-  .beer { display: none }
   .pack { padding-bottom: 24px }
   .pack .head p { font-size: 17px }
-  .pack-swipe { display: block; margin-top: 8px }
-  .swipe-track { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding-inline: max(20px, env(safe-area-inset-left, 0px)) }
-  .swipe-track::-webkit-scrollbar { display: none }
-  .swipe-card { scroll-snap-align: center; position: relative; display: block; border-radius: 28px; overflow: hidden; background: #161616; color: #f5f5f5; text-decoration: none; aspect-ratio: 3 / 4.2 }
-  .swipe-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-  .swipe-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.9) 8%, transparent 55%) }
-  .swipe-copy { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 22px; display: grid; gap: 4px }
-  .swipe-persona { font-size: 14px; color: #a8a8a8; font-weight: 600 }
-  .swipe-copy b { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1 }
-  .swipe-copy span { font-size: 15px; color: #d6d6d6 }
-  .swipe-cta { justify-self: start; margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 8px 7px 16px; border-radius: 980px; background: rgba(60,60,60,.7); backdrop-filter: blur(10px); color: #fff !important; font-weight: 500 }
-  .swipe-cta i { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #f5f5f5; color: #0a0a0a; font-style: normal; font-weight: 700 }
-  .swipe-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px }
-  .swipe-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .3s, background .3s }
-  .swipe-dots i.on { width: 22px; background: var(--cream) }
 
   /* quiz as iOS grouped lists */
   .quiz fieldset { border-radius: 22px; padding: 18px 0 6px; border: 0 }
@@ -791,9 +697,9 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
 /* H1 and the deliberate statements share the top of the scale */
 .hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.03em }
 .hero p.lead, .p-statement p, .pour-sec p { font-size: 20px; font-weight: 400; line-height: 1.5 }
-.p-tag, .info h3, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em }
-.quiz legend, .traits b, .foot-k, .card h3, .info .char { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em }
-.eyebrow, .chips a, footer, footer ul a, .p-note, .glassware figcaption, .legal { font-size: 14px; font-weight: 400 }
+.p-tag, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em }
+.quiz legend, .traits b, .foot-k, .card h3{ font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em }
+.eyebrow, .chips a, footer, footer ul a, .p-note, .legal { font-size: 14px; font-weight: 400 }
 .eyebrow { font-weight: 500 }
 .btn, .pill.big { font-size: 16px; font-weight: 500; min-height: 48px; border-radius: 980px }
 @media (max-width: 680px) {
@@ -801,8 +707,8 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
   .lockup svg { width: 30px; height: 30px }
   .hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 40px }
   .hero p.lead, .p-statement p, .pour-sec p { font-size: 17px }
-  .p-tag, .info h3, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 28px }
-  .quiz legend, .traits b, .foot-k, .card h3, .info .char { font-size: 20px }
+  .p-tag, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 28px }
+  .quiz legend, .traits b, .foot-k, .card h3{ font-size: 20px }
 }
 @media (max-width: 880px) { .menu[open] > div a, .menu[open] > div a.m-beer { font-size: 18px; font-weight: 500; padding: 10px 0 } }
 
@@ -825,7 +731,7 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
    with a thin soft line where sections meet. The Guard glow stays as atmosphere on the same black. */
 #top > section:not(.hero), .beer { background-color: #0a0a0a }
 #top > section:not(.hero):not(.guard) { background-image: none }
-#top > section + section, .beer + .beer { border-top: 1px solid #1f1f1f }
+#top > section + section{ border-top: 1px solid #1f1f1f }
 .map { background: #0a0a0a }
 /* Sitemap footer: legal links only, plus the analytics choice so a visitor can change it later. */
 footer .legal-links button.link { background: none; border: 0; padding: 0; min-height: 0; font: inherit; line-height: inherit; color: var(--muted); text-decoration: none; cursor: pointer }
@@ -848,10 +754,106 @@ footer .legal { align-items: baseline }
 
 /* Readability and phone pass, 23 Dec 2026. */
 #gallery-h, #trade-h { margin-top: 14px }
-.occasion span, .specs span, .row .k, .quiz legend span, .gate .dob legend, .menu .m-k, .foot-beers small { font-size: 13px }
-.seal span { font-size: 11px }
+.row .k, .quiz legend span, .gate .dob legend, .menu .m-k, .foot-beers small { font-size: 13px }
+
 .quiz legend:focus { outline: none }
 .quiz.step fieldset:disabled { display: none }
 .quiz-back { justify-self: center }
 .quiz-back[hidden] { display: none }
 @media (max-width: 680px) { .path-line { display: none } }
+
+/* Beer page hero: the glass with the three facts on its left and the strength on its right. */
+.p-stage > * { grid-row: 1 }
+.p-stage .p-facts { grid-column: 1 }
+.p-stage .p-can { grid-column: 2 }
+.p-stage .p-abv { grid-column: 3 }
+.p-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 100%; max-width: 1160px }
+.p-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; justify-items: end; text-align: right; color: #a8a8a8; font-size: 17px }
+.p-facts b { color: #f5f5f5; font-weight: 600 }
+.p-abv { margin: 0; display: grid; gap: 8px }
+.p-abv b { font-size: clamp(72px, 9vw, 128px); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: #f5f5f5 }
+.p-abv span { color: #a8a8a8; font-size: 17px }
+@media (max-width: 880px) {
+  .p-stage { grid-template-columns: 1fr; justify-items: center }
+  .p-stage > .p-can, .p-stage > .p-abv, .p-stage > .p-facts { grid-row: auto; grid-column: 1 }
+  .p-can { margin-bottom: 8px }
+  .p-abv { justify-items: center; text-align: center }
+  .p-facts { justify-items: center; text-align: center; gap: 6px; margin-top: 20px }
+}
+
+/* The range as tiles: two large, three below. The photo sits left and fades out where the bottle stands. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px }
+.tiles li { grid-column: span 2 }
+.tiles li:nth-child(-n+2) { grid-column: span 3 }
+.tile { position: relative; display: block; height: 500px; border-radius: 28px; overflow: hidden; background: #0b0b0b; color: #f5f5f5; text-decoration: none }
+.tiles li:nth-child(-n+2) .tile { height: 580px }
+.tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(8, 8, 8, .85) 90%) }
+.tile-dog { position: absolute; left: 0; top: 0; width: 78%; height: 92%; object-fit: cover; object-position: 72% 20%;
+  -webkit-mask: linear-gradient(90deg, #000 60%, transparent), linear-gradient(#000 60%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #000 60%, transparent) intersect, linear-gradient(#000 60%, transparent) }
+/* This face sits low in its photo, so wide tiles show the lower part. */
+.tile-dog[src*="sunbather"] { object-position: 78% 85% }
+.tile-bottle { position: absolute; z-index: 2; right: 6%; bottom: 22px; height: calc(100% - 52px); width: auto; filter: none; transition: transform .5s ease }
+.tile:hover .tile-bottle { transform: translateY(-6px) }
+.tile-copy { position: absolute; z-index: 1; left: 24px; right: 42%; bottom: 24px; display: flex; flex-direction: column; gap: 4px }
+.tile-persona { font-size: 14px; font-weight: 500; color: #c4c4c4 }
+.tile-copy b { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1 }
+.tile-line { font-size: 15px; color: #d6d6d6; text-wrap: balance }
+.tile-abv { margin-top: 8px; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.04em }
+.tiles li:nth-child(-n+2) .tile-copy b { font-size: 36px }
+.tiles li:nth-child(-n+2) .tile-abv { font-size: 56px }
+@media (max-width: 1000px) {
+  .tiles li, .tiles li:nth-child(-n+2) { grid-column: span 3 }
+  .tiles li:last-child { grid-column: 1 / -1 }
+  .tile, .tiles li:nth-child(-n+2) .tile { height: 460px }
+}
+@media (max-width: 680px) {
+  .tiles { grid-template-columns: 1fr; gap: 12px }
+  .tiles li, .tiles li:nth-child(-n+2), .tiles li:last-child { grid-column: 1 }
+  .tile, .tiles li:nth-child(-n+2) .tile { height: 400px; border-radius: 22px }
+  .tile-copy { left: 20px; bottom: 20px }
+  .tiles li .tile-copy b, .tiles li:nth-child(-n+2) .tile-copy b { font-size: 26px }
+  .tiles li .tile-abv, .tiles li:nth-child(-n+2) .tile-abv { font-size: 40px }
+}
+@media (prefers-reduced-motion: reduce) { .tile-bottle { transition: none } .tile:hover .tile-bottle { transform: none } }
+#pack-h .g { display: inline-block }
+
+/* Beer page: the whole glass fits the first screen and the tagline stays bright. */
+.p-hero .grad { background: none; color: #f5f5f5; -webkit-text-fill-color: currentColor }
+@media (min-width: 881px) {
+  .p-hero { padding-top: 40px }
+  .p-can { margin: 0 }
+  .p-can { --h: clamp(340px, calc(100svh - 410px), 640px) }
+  .p-stage { column-gap: 28px }
+}
+@media (max-width: 880px) { .p-can { --h: 440px } }
+@media (max-width: 760px) {
+  .pnav { display: none }
+  nav.top:has(+ .pnav) { position: sticky }
+  .p-hero { padding-top: 32px }
+  .p-can { margin-top: 0 }
+  .p-can { --h: 340px }
+}
+/* Bottle and glass share one floor line. The bottle image is cropped to the bottle, so the pair sits close.
+   The bottle keeps its own colour because the label carries the gold dog. */
+.p-can { height: var(--h); display: flex; align-items: flex-end; justify-content: center }
+.p-can .p-bottle { position: relative; z-index: 1; height: var(--h); width: calc(var(--h) * .3); object-fit: cover; mix-blend-mode: screen; filter: none }
+.p-can .shot { height: calc(var(--h) * .7); margin: 0 calc(var(--h) * -.04) calc(var(--h) * .053) calc(var(--h) * -.03) }
+.taste-bottle { height: 480px; width: auto; filter: none }
+.p-others .shot-sm { height: 220px; width: auto; margin-inline: auto; object-fit: contain; filter: none; mix-blend-mode: normal }
+.p-preview { margin: 16px 0 0; font-size: 14px; color: #a8a8a8 }
+.bar { display: block; height: 6px; margin-top: 12px; border-radius: 3px; background: linear-gradient(#f5f5f5, #f5f5f5) 0 / calc(var(--v) * 100%) 100% no-repeat #2a2a2a }
+.bar-note { margin: 24px 0 0; font-size: 14px; color: #a8a8a8 }
+
+/* Questions */
+#faq-h { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 14px 0 32px }
+.faq-list { max-width: 760px; border-top: 1px solid #262626 }
+.faq details { border-bottom: 1px solid #262626 }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 20px; font-weight: 600; cursor: pointer; list-style: none }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; font-weight: 400; color: #a8a8a8 }
+.faq details[open] summary::after { content: "\2212" }
+.faq details p { margin: 0 0 22px; color: #a8a8a8; max-width: 40em }
+.faq details a { color: #f5f5f5 }
+@media (max-width: 680px) { #faq-h { font-size: 28px; margin-bottom: 24px } .faq summary { font-size: 18px } }

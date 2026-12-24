@@ -60,12 +60,6 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   try { navigator.clipboard.writeText(btn.dataset.copy).then(done, select); } catch { select(); }
 }));
 
-// Portraits settle as they scroll in.
-const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) e.target.classList.add('seen');
-}), { threshold: 0.25 });
-document.querySelectorAll('.beer, .p-taste').forEach((el) => seen.observe(el));
-
 // Sections rise and settle as they scroll in, the Apple way. Reduced motion skips it.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   root.classList.add('reveal-on');
@@ -151,16 +145,6 @@ if (quiz && match) {
     } catch { /* the visitor closed the share sheet */ }
     btn.textContent = label;
   });
-}
-
-// Phone beer carousel: light the dot for the card in view.
-const track = document.getElementById('swipe-track');
-if (track) {
-  const dots = [...document.querySelectorAll('.swipe-dots i')];
-  track.addEventListener('scroll', () => {
-    const i = Math.round(track.scrollLeft / track.firstElementChild.offsetWidth);
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
-  }, { passive: true });
 }
 
 // Looping videos: play only while visible, never autoplay for reduced motion, pause button for everyone.
