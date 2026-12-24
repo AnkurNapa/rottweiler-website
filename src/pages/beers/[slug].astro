@@ -11,12 +11,14 @@ export function getStaticPaths() {
   return beers.map((beer) => ({ params: { slug: beer.slug }, props: { beer } }));
 }
 const { beer: b } = Astro.props;
+// Search title: the beer, its style when that adds something, then the strength.
+const style = b.style.toLowerCase() === b.name.toLowerCase() ? '' : `${b.style}, `;
 const others = beers.filter((x) => x.id !== b.id);
 // Tasting notes are tags, some adjectives and some nouns, so they read as a list, not a sentence.
 const noteList = b.notes.join(' · ');
 const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler', pint: 'a straight pint glass' };
 ---
-<Base title={`Rottweiler ${b.name} · ${b.tagline.join(' ')}`} description={`${b.persona}. ${b.blurb}`}>
+<Base title={`Rottweiler ${b.name}${b.name.endsWith('bier') ? '' : ' Beer'} · ${style}${b.abv.toFixed(1)}% ABV`} description={`${b.persona}. ${b.blurb}`} crumb={b.name}>
   <AgeGate />
   <Nav onHome={false} />
   <nav class="pnav" aria-label={`Rottweiler ${b.name}`}>

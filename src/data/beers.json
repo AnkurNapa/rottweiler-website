@@ -68,7 +68,7 @@
     ],
     "highlight": "Light body and a bitterness that snaps off fast.",
     "glass": "pilsner",
-    "video": "pour-dry",
+    "video": "pour-straw",
     "dish": "Chicken 65, as hot as you like it."
   },
   {
@@ -104,7 +104,7 @@
     ],
     "highlight": "Citrus, tropical fruit and resin, then a clean bitter finish.",
     "glass": "tulip",
-    "video": "pour-ipa",
+    "video": "pour-amber",
     "dish": "Mutton rogan josh. The hops cut through the richness."
   },
   {
@@ -177,7 +177,7 @@
     ],
     "highlight": "Coriander and orange peel with a dense white head.",
     "glass": "tumbler",
-    "video": "pour-wit",
+    "video": "pour-wheat",
     "dish": "Butter garlic prawns with a squeeze of lime."
   }
 ]

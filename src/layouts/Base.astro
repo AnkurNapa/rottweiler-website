@@ -8,15 +8,29 @@ import Analytics from '../components/Analytics.astro';
 import { asset, YOUTUBE } from '../data/site.js';
 
 const {
-  title = 'Rottweiler',
+  title = 'Rottweiler Beer · Lagers, IPA, stout and witbier',
   description = 'Five Rottweiler beers, from a soft 4.9% witbier to a 7.5% strong lager. Brewed to one written standard.',
   gate = true,
+  crumb = '',
 } = Astro.props;
 // Share previews need absolute URLs.
 const abs = (p) => new URL(asset(p), Astro.site).href;
 const OG_IMAGE = `${abs('img/og.jpg')}?v=${OG_VERSION}`;
 const OG_ALT = 'A Rottweiler outlined in white on black, with the line Loyal to the last drop.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// What search engines read: who we are, the site's name and, on inner pages, where the page sits.
+const HOME = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const graph = [
+  { '@type': 'Brewery', '@id': `${HOME}#brand`, name: 'Rottweiler', url: HOME, logo: abs('favicon.svg'), foundingDate: '2026', sameAs: [YOUTUBE] },
+  { '@type': 'WebSite', '@id': `${HOME}#site`, name: 'Rottweiler', alternateName: 'Rottweiler Beer', url: HOME, inLanguage: 'en-GB', publisher: { '@id': `${HOME}#brand` } },
+  ...(crumb ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Rottweiler', item: HOME },
+      { '@type': 'ListItem', position: 2, name: crumb, item: canonical },
+    ],
+  }] : []),
+];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -60,15 +74,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <!-- Loaded without blocking: the system font shows until Inter arrives. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap"></noscript>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Brewery',
-      name: 'Rottweiler',
-      url: Astro.site.href,
-      logo: abs('favicon.svg'),
-      foundingDate: '2026',
-      sameAs: [YOUTUBE],
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
