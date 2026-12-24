@@ -16,7 +16,7 @@ export const contact = {
 };
 
 // Google Analytics 4 measurement ID, for example 'G-ABC123XYZ'. Leave empty to switch analytics off.
-export const gaId = 'G-1ZHW47YJDC';
+export const gaId = 'G-V0EB2KPTNW';
 
 // The brand's YouTube channel: footer link and the site's sameAs data.
 export const YOUTUBE = 'https://www.youtube.com/@rottweilerbeer';
