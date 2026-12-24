@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgeGate from '../../components/AgeGate.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import beers from '../../data/beers.json';
+import { asset } from '../../data/site.js';
+const guides = Object.values(import.meta.glob('./*.md', { eager: true })).map((m) => ({ ...m.frontmatter, slug: m.file.split('/').pop().replace('.md', ''), pic: beers.find((b) => b.id === m.frontmatter.beer) }));
+---
+<Base title="Beer Guides · How to Pour, Taste and Pair · Rottweiler" description="Short, plain beer guides from Rottweiler: how to pour a stout, what a witbier is and which beer goes with Indian food." crumb="Beer guides" og="og/guides.jpg" ogAlt="Beer guides, with three full Rottweiler glasses">
+  <AgeGate />
+  <Nav onHome={false} />
+  <main class="guide">
+    <div class="wrap wide">
+      <header>
+        <h1>Beer guides</h1>
+        <p class="guide-answer">Short answers to good questions. Pour it well, know what it is and put the right plate next to it.</p>
+      </header>
+      <ul class="guide-grid" role="list">
+        {guides.map((g) => (
+          <li><a href={asset(`guides/${g.slug}/`)}><img src={asset(`img/glass/${g.pic.id}.webp`)} alt="" width="397" height="700" /><h2>{g.title}</h2><span>Read the guide <span aria-hidden="true">&rarr;</span></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </main>
+  <Footer />
+</Base>

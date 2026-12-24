@@ -908,3 +908,69 @@ section { scroll-margin-top: 0 }
 .doc .back { font-size: 16px }
 @media (max-width: 680px) { .lockup { min-height: 44px } }
 .p-specs dl div:last-child:nth-child(odd) { grid-column: 1 / -1 }
+
+/* Guides and the Rottweiler people page */
+.guide { padding-block: 56px 96px }
+.guide .wrap:not(.wide) { max-width: 800px }
+.guide h1, .pp-hero h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance }
+.guide-up { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none }
+.guide-answer { margin: 24px 0 40px; max-width: 34em; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--cream) }
+.guide-body { font-size: 18px; line-height: 1.65; color: var(--muted) }
+.guide-body h2 { margin: 56px 0 16px; font-size: clamp(26px, 3vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--cream) }
+.guide-body p { margin: 0 0 18px }
+.guide-body strong, .guide-body ol li::marker { color: var(--cream) }
+.guide-body ol { margin: 0; padding-left: 1.4em }
+.guide-body ol li { margin-bottom: 14px; padding-left: 6px }
+.guide-body a { color: var(--cream) }
+.guide-body table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4 }
+.guide-body th, .guide-body td { padding: 14px 16px 14px 0; border-top: 1px solid #262626; text-align: left; vertical-align: top }
+.guide-body th { border-top: 0; color: var(--cream); font-weight: 600 }
+.guide-body td:first-child { color: var(--cream) }
+.guide-beer { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; margin-top: 56px; padding: 24px 28px; border-radius: 28px; background: #141414; color: var(--muted); text-decoration: none }
+.guide-beer img { width: 120px; height: auto }
+.guide-beer > span { display: grid; gap: 6px }
+.guide-beer small { font-size: 16px }
+.guide-beer b { font-size: 26px; font-weight: 600; color: var(--cream) }
+.guide-beer em { margin-top: 8px; font-style: normal; color: var(--cream) }
+.guide-links { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #262626 }
+.guide-links a { display: flex; justify-content: space-between; min-height: 60px; align-items: center; border-top: 1px solid #262626; font-size: 20px; font-weight: 600; text-decoration: none }
+.guide-body .guide-src { margin-top: 32px; font-size: 14px }
+.guide-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.guide-grid a { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 32px 28px 28px; border-radius: 28px; background: #141414; color: var(--muted); text-decoration: none }
+.guide-grid img { height: 260px; width: auto; margin: 0 auto 28px }
+.guide-grid h2 { margin: 0 0 20px; font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--cream) }
+.people > section { padding-block: clamp(48px, 7vw, 96px) }
+.people h2 { margin: 0 0 24px; font-size: clamp(30px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em }
+.people p, .pp-rules li { color: var(--muted); font-size: 18px; line-height: 1.6 }
+.people img { display: block; max-width: 100%; border-radius: 28px; object-fit: cover }
+.pp-hero, .pp-story, .pp-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center }
+.pp-hero p { max-width: 28em; margin: 24px 0 32px; font-size: 20px }
+.pp-hero img, .pp-end img { width: 100%; height: auto }
+.pp-story { grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) }
+.pp-story img { width: 100%; height: auto; max-height: 620px }
+.pp-pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px }
+.pp-pack a { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; color: var(--muted); text-decoration: none }
+.pp-pack img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 22px }
+.pp-pack h3 { margin: 18px 0 6px; font-size: 20px; font-weight: 600; color: var(--cream) }
+.pp-pack p { margin: 0 0 14px; font-size: 16px; line-height: 1.45 }
+.pp-pack a > span { font-size: 16px; color: var(--cream) }
+.pp-rules ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px }
+.pp-rules li { padding: 24px 0; border-top: 1px solid #262626 }
+.pp-rules b { display: block; margin-bottom: 4px; font-size: 22px; font-weight: 600; color: var(--cream) }
+.pp-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.pp-btns .btn { margin: 0 }
+@media (max-width: 900px) { .pp-pack ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px } .guide-grid { grid-template-columns: 1fr } .guide-grid img { height: 200px } }
+@media (max-width: 760px) {
+  .guide { padding-top: 32px }
+  .pp-hero, .pp-story, .pp-end, .pp-rules ol { grid-template-columns: 1fr }
+  .guide-beer { grid-template-columns: 84px 1fr; gap: 20px; padding: 20px }
+  .guide-beer img { width: 84px }
+  .guide-body table { font-size: 16px }
+  .guide-body th, .guide-body td { padding-right: 10px }
+}
+.guide img { filter: none }
+.guide .faq summary { color: var(--cream) }
+.guide-pair { display: flex; justify-content: center; gap: clamp(4px, 2vw, 20px); padding: 40px 24px; border-radius: 28px; background: #141414 }
+.guide-pair img { flex: 0 1 130px; min-width: 0; width: 100%; height: auto }
+@media (max-width: 900px) { .pp-pack li:last-child { grid-column: 1 / -1 } .pp-pack li:last-child img { aspect-ratio: 16 / 10 } }
+@media (max-width: 760px) { .guide-pair { padding: 28px 12px } }

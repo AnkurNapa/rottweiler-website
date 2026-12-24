@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import AgeGate from '../components/AgeGate.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Cta from '../components/Cta.astro';
+import beers from '../data/beers.json';
+import { asset, dogImg } from '../data/site.js';
+// How each dog behaves at home. The beer facts stay in beers.json.
+const HOME = {
+  strong: 'Sleeps by the front door. Nobody asked him to.',
+  dry: 'Hears the lead before you touch it.',
+  ipa: 'Has opinions about the postman.',
+  stout: 'Does one last round of the house at night.',
+  wit: 'Finds the one patch of sun and stays there.',
+};
+---
+<Base title="For Rottweiler People · The Dog Behind the Beer" description="Five beers named after a loyal dog. Where the Rottweiler comes from, five dogs you will recognise and the house rules." crumb="For Rottweiler people" og="og/rottweiler-people.jpg" ogAlt="A happy Rottweiler, with the line You had us at the head tilt.">
+  <AgeGate />
+  <Nav onHome={false} />
+  <main class="people">
+    <section class="pp-hero wrap">
+      <div>
+        <h1>You had us at the head tilt.</h1>
+        <p>If you live with a Rottweiler, you know. The world sees a guard dog. You see fifty kilos of loyalty trying to sit on your lap. We named our beer after that dog.</p>
+        <a class="btn solid" href={`${asset('')}#finder`}>Pick your dog <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <img src={asset('img/gallery/dog-smile.jpg')} alt="A Rottweiler with an open, happy mouth" width="1024" height="806" fetchpriority="high" />
+    </section>
+
+    <section class="pp-pack wrap" aria-labelledby="pp-pack">
+      <h2 id="pp-pack">Which one lives at your house?</h2>
+      <ul role="list">
+        {beers.map((b) => (
+          <li><a href={asset(`beers/${b.slug}/`)}><img {...dogImg(b.img)} alt="" width="1136" height="1408" loading="lazy" /><h3>{b.persona}</h3><p>{HOME[b.id]}</p><span>Rottweiler {b.name} <span aria-hidden="true">&rarr;</span></span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="pp-story wrap" aria-labelledby="pp-story">
+      <img src={asset('img/gallery/dog-autumn.jpg')} alt="A Rottweiler standing among autumn leaves" width="754" height="1024" loading="lazy" />
+      <div>
+        <h2 id="pp-story">It always had a job.</h2>
+        <p>The name comes from Rottweil, a cattle town in Germany. Butchers there used these dogs to move the herd and guard it. People called them the butcher's dogs of Rottweil.</p>
+        <p>The breed standard still asks for that dog: good-natured, placid, very devoted and eager to work. Steady before anything else.</p>
+        <p>That is the dog on our label.</p>
+      </div>
+    </section>
+
+    <section class="pp-rules wrap" aria-labelledby="pp-rules">
+      <h2 id="pp-rules">House rules</h2>
+      <ol>
+        <li><b>Walk first, pour later.</b> The dog has waited all day. The beer can wait an hour.</li>
+        <li><b>The beer is yours. Only yours.</b> Alcohol is poisonous to dogs and so are hops. Fill the water bowl.</li>
+        <li><b>Know when to stop.</b> Good dogs do.</li>
+        <li><b>Nobody drives.</b> The pack gets home together.</li>
+      </ol>
+    </section>
+
+    <section class="pp-end wrap">
+      <img src={asset('img/gallery/dog-lawn.jpg')} alt="A Rottweiler lying on a lawn in front of a hedge" width="1200" height="803" loading="lazy" />
+      <div><h2>Run with us.</h2><p>Find out which Rottweiler you are, then watch the pack on YouTube.</p>
+      <div class="pp-btns"><a class="btn solid" href={`${asset('')}#finder`}>Pick your dog</a><Cta name="youtube" class="btn line" /></div></div>
+    </section>
+  </main>
+  <Footer />
+</Base>

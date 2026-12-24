@@ -1,0 +1,54 @@
+---
+// Layout for the Markdown guides in src/pages/guides. The short answer comes first, so people, search engines
+// and AI assistants can all quote it. The same questions shown on the page are described to search engines.
+import Base from './Base.astro';
+import AgeGate from '../components/AgeGate.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import VideoBlock from '../components/VideoBlock.astro';
+import beers from '../data/beers.json';
+import { asset } from '../data/site.js';
+
+const { frontmatter: g } = Astro.props;
+const b = beers.find((x) => x.id === g.beer);
+const more = Object.values(import.meta.glob('../pages/guides/*.md', { eager: true })).filter((m) => m.frontmatter.title !== g.title);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const brand = { '@id': `${new URL(import.meta.env.BASE_URL, Astro.site).href}#brand` };
+const schema = [
+  { '@type': 'Article', headline: g.title, description: g.description, datePublished: g.published, dateModified: g.published, inLanguage: 'en-GB', mainEntityOfPage: url, image: new URL(asset(`img/og/${Astro.url.pathname.split('/').filter(Boolean).pop()}.jpg`), Astro.site).href, author: brand, publisher: brand },
+  { '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const here = Astro.url.pathname.split('/').filter(Boolean).pop();
+const slug = (m) => m.file.split('/').pop().replace('.md', '');
+---
+<Base title={g.search} description={g.description} crumb={g.title} schema={schema} og={`og/${here}.jpg`} ogAlt={`${g.title}, with a glass of Rottweiler ${b.name}`}>
+  <AgeGate />
+  <Nav onHome={false} />
+  <main class="guide">
+    <article class="wrap">
+      <header>
+        <a class="guide-up" href={asset('guides/')}>Beer guides</a>
+        <h1>{g.title}</h1>
+        <p class="guide-answer">{g.answer}</p>
+      </header>
+      {g.still
+        ? <div class="guide-pair">{[...new Set([g.beer, ...g.still])].map((id) => <img src={asset(`img/glass/${id}.webp`)} alt={`A glass of Rottweiler ${beers.find((x) => x.id === id).name}`} width="397" height="700" />)}</div>
+        : <VideoBlock name={b.video} label={`A ${b.style} being poured`} />}
+      <div class="guide-body"><slot /></div>
+      <a class="guide-beer" href={asset(`beers/${b.slug}/`)}>
+        <img src={asset(`img/glass/${b.id}.webp`)} alt={`A glass of Rottweiler ${b.name}`} width="397" height="700" loading="lazy" />
+        <span><small>{b.persona}</small><b>Rottweiler {b.name}</b><span>{b.highlight}</span><em>Meet this beer <span aria-hidden="true">&rarr;</span></em></span>
+      </a>
+      <section class="faq guide-body" aria-labelledby="guide-faq">
+        <h2 id="guide-faq">Questions people ask</h2>
+        <div class="faq-list">{g.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </section>
+      <section class="guide-body" aria-labelledby="guide-more">
+        <h2 id="guide-more">Read next</h2>
+        <ul class="guide-links" role="list">{more.map((m) => <li><a href={asset(`guides/${slug(m)}/`)}>{m.frontmatter.title} <span aria-hidden="true">&rarr;</span></a></li>)}</ul>
+        <p class="guide-src">Sources: {g.sources.map(([t, by, href], i) => <>{i > 0 && ' · '}<a href={href} target="_blank" rel="noopener">{t}</a>, {by}</>)}</p>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

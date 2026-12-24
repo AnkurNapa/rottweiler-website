@@ -14,6 +14,7 @@ const items = sections.filter((s) => s !== ACTION);
 const beerLinks = beers.map((b) => ({ href: asset(`beers/${b.slug}/`), label: b.name, note: `${b.persona} · ${b.abv.toFixed(1)}%` }));
 const cols = [
   { head: 'Which one is yours?', links: [[to('finder'), 'Pick your dog'], [to('taste'), 'Taste map'], [to('pack'), 'Meet all five']] },
+  { head: 'Read', links: [[asset('guides/'), 'Beer guides'], [asset('rottweiler-people/'), 'For Rottweiler people']] },
   { head: 'For the trade', links: [[to('trade'), 'Pubs, bars and shops']] },
 ];
 ---
@@ -48,6 +49,9 @@ const cols = [
         {items.map((s) => <a href={to(s.id)}>{s.label}</a>)}
         <p class="m-k">The beers</p>
         {beerLinks.map((l) => <a class="m-beer" href={l.href}>{l.label}<small>{l.note}</small></a>)}
+        <p class="m-k">Read</p>
+        <a href={asset('guides/')}>Beer guides</a>
+        <a href={asset('rottweiler-people/')}>For Rottweiler people</a>
         <a href={to(ACTION.id)}>{ACTION.label}</a>
       </div>
     </details>

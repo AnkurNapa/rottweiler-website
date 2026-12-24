@@ -18,7 +18,7 @@ const others = beers.filter((x) => x.id !== b.id);
 const noteList = b.notes.join(' · ');
 const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a tulip glass', tumbler: 'a tumbler', pint: 'a straight pint glass' };
 ---
-<Base title={`Rottweiler ${b.name}${b.name.endsWith('bier') ? '' : ' Beer'} · ${style}${b.abv.toFixed(1)}% ABV`} description={`${b.persona}. ${b.blurb}`} crumb={b.name}>
+<Base title={`Rottweiler ${b.name}${b.name.endsWith('bier') ? '' : ' Beer'} · ${style}${b.abv.toFixed(1)}% ABV`} description={`${b.persona}. ${b.blurb}`} crumb={b.name} og={`og/${b.slug}.jpg`} ogAlt={`Rottweiler ${b.name}: the bottle beside a full glass, with ${b.persona} behind`}>
   <AgeGate />
   <Nav onHome={false} />
   <nav class="pnav" aria-label={`Rottweiler ${b.name}`}>
