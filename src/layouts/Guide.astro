@@ -33,7 +33,7 @@ const slug = (m) => m.file.split('/').pop().replace('.md', '');
       </header>
       {g.still
         ? <div class="guide-pair">{[...new Set([g.beer, ...g.still])].map((id) => <img src={asset(`img/glass/${id}.webp`)} alt={`A glass of Rottweiler ${beers.find((x) => x.id === id).name}`} width="397" height="700" />)}</div>
-        : <VideoBlock name={b.video} label={`A ${b.style} being poured`} />}
+        : <VideoBlock name={b.video} label={`A beer like Rottweiler ${b.name} being poured`} />}
       <div class="guide-body"><slot /></div>
       <a class="guide-beer" href={asset(`beers/${b.slug}/`)}>
         <img src={asset(`img/glass/${b.id}.webp`)} alt={`A glass of Rottweiler ${b.name}`} width="397" height="700" loading="lazy" />

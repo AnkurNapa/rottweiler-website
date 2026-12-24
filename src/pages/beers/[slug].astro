@@ -46,8 +46,10 @@ const GLASS = { mug: 'a handled mug', pilsner: 'a tall pilsner glass', tulip: 'a
       <div class="wrap"><h2 id="hl">Get the highlights.</h2></div>
       <div class="cards">
         <article class="card dog"><img {...dogImg(b.img)} alt={`${b.persona}, the Rottweiler for ${b.name}`} width="1136" height="1408" loading="lazy"><p><b>{b.persona}.</b> {b.highlight}</p></article>
-        <article class="card"><p class="big-num">{b.abv.toFixed(1)}%</p><p><b>{b.style}.</b> {b.blurb}</p></article>
-        <article class="card"><p class="big-num">{b.bu}<small> BU</small></p><p><b>{b.bitterness} bitterness.</b> {noteList}</p></article>
+        <article class="card"><p class="big-num">{b.abv.toFixed(1)}%</p><img class="card-glass" src={asset(`img/glass/${b.id}.webp`)} alt="" width="397" height="700" loading="lazy"><p><b>{b.style}.</b> {b.blurb}</p></article>
+        <article class="card"><p class="big-num">{b.bu}<small> BU</small></p>
+          <ul class="card-scale" aria-label="Bitterness of all five beers">{[...beers].sort((x, y) => x.bu - y.bu).map((x) => <li class:list={{ on: x.id === b.id }}><span>{x.name}</span><span>{x.bu}</span><i class="bar" style={`--v:${x.bu / 60}`} aria-hidden="true"></i></li>)}</ul>
+          <p><b>{b.bitterness} bitterness.</b> {noteList}</p></article>
       </div>
     </section>
 
