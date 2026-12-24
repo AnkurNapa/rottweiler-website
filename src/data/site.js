@@ -26,7 +26,6 @@ export const sections = [
   { id: 'finder', label: 'Pick your dog' },
   { id: 'story', label: 'Our story' },
   { id: 'taste', label: 'Taste map' },
-  { id: 'trade', label: 'Trade' },
 ];
 
 // WhatsApp click-to-chat with a ready message, so each action is one tap.
