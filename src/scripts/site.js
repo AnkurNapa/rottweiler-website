@@ -141,8 +141,12 @@ if (quiz && match) {
     const label = btn.textContent;
     try {
       if (navigator.share) await navigator.share({ text });
-      else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    } catch { /* the visitor closed the share sheet */ }
+      else {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        await new Promise((done) => setTimeout(done, 2000));
+      }
+    } catch { /* the visitor closed the share sheet or blocked copying */ }
     btn.textContent = label;
   });
 }

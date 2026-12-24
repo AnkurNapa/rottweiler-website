@@ -1,6 +1,6 @@
 ---
 // Share preview. Bump OG_VERSION whenever og.jpg changes: WhatsApp, LinkedIn and Facebook cache images by URL.
-const OG_VERSION = '2026-12-23-five';
+const OG_VERSION = '2026-12-24-crown';
 import '../styles/global.css';
 import '../styles/apple-polish.css';
 import Badge from '../components/Badge.astro';
@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // What search engines read: who we are, the site's name and, on inner pages, where the page sits.
 const HOME = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const graph = [
-  { '@type': 'Brewery', '@id': `${HOME}#brand`, name: 'Rottweiler', url: HOME, logo: abs('favicon.svg'), foundingDate: '2026', sameAs: [YOUTUBE] },
+  { '@type': 'Brewery', '@id': `${HOME}#brand`, name: 'Rottweiler', url: HOME, logo: abs('apple-touch-icon.png'), foundingDate: '2026', sameAs: [YOUTUBE] },
   { '@type': 'WebSite', '@id': `${HOME}#site`, name: 'Rottweiler', alternateName: 'Rottweiler Beer', url: HOME, inLanguage: 'en-GB', publisher: { '@id': `${HOME}#brand` } },
   ...(crumb ? [{
     '@type': 'BreadcrumbList',
@@ -58,6 +58,7 @@ const graph = [
     <meta name="twitter:image" content={OG_IMAGE}>
     <meta name="twitter:image:alt" content={OG_ALT}>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml">
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')}>
     <link rel="sitemap" href={asset('sitemap-index.xml')}>
     {gate && (
       <script is:inline>

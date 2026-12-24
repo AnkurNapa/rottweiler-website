@@ -21,7 +21,7 @@ const marks = beers.map((b) => {
     <div>
       <div class="eyebrow">Taste map</div>
       <h2 id="taste-h">Find <em class="g">your</em> Rottweiler.</h2>
-      <p>Strength runs left to right. Bitterness runs bottom to top. Easy and crisp sits low and left. Big and bitter sits high.</p>
+      <p class="map-key">Strength runs left to right. Bitterness runs bottom to top. Easy and crisp sits low and left. Big and bitter sits high.</p>
       <p>Bitterness is shown in BU, the brewer's bitterness units. Under 20 tastes gentle. Around 30 is noticeable but balanced. Over 40 tastes properly bitter.</p>
     </div>
     <div class="chart">
@@ -38,15 +38,24 @@ const marks = beers.map((b) => {
         {marks.map((m) => (
           <g>
             <line x1={m.cx} y1={m.cy} x2={m.px} y2={m.py} stroke={m.beer} stroke-opacity=".8" />
-            <circle cx={m.cx} cy={m.cy} r="6" fill={m.beer} />
+            <circle cx={m.cx} cy={m.cy} r="9" fill="#ffffff" />
             <circle class="avatar-bg" cx={m.px} cy={m.py} r="20" />
             <image href={asset(`img/${m.img}-640.webp`)} x={m.px - 20} y={m.py - 26} width="40" height="50" preserveAspectRatio="xMidYMid slice" clip-path={`url(#cp-${m.id})`} />
-            <circle cx={m.px} cy={m.py} r="21" fill="none" stroke={m.beer} stroke-width="2.5" />
+            <circle cx={m.px} cy={m.py} r="21" fill="none" stroke="#555555" />
             <text class="lbl" x={m.tx} y={m.py - 2} text-anchor={m.anchor}>{m.persona.toUpperCase()}</text>
             <text class="sub" x={m.tx} y={m.py + 13} text-anchor={m.anchor}>{m.name} · {m.abv.toFixed(1)}% · {m.bu} BU</text>
           </g>
         ))}
       </svg>
     </div>
+    <ul class="taste-list" role="list">
+      {beers.map((b) => (
+        <li>
+          <h3>{b.persona}</h3><p>{b.name}</p>
+          <div>Strength <b>{b.abv.toFixed(1)}%</b><i class="bar" style={`--v:${b.abv / 10}`} aria-hidden="true"></i></div>
+          <div>Bitterness <b>{b.bu} BU</b><i class="bar" style={`--v:${b.bu / 60}`} aria-hidden="true"></i></div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

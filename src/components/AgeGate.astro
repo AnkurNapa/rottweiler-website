@@ -1,12 +1,12 @@
 ---
-import { asset } from '../data/site.js';
+import { dogImg } from '../data/site.js';
 import { STATES } from '../data/states.js';
 ---
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" aria-describedby="gate-d">
   <div class="box">
-    <img src={asset('img/bite.jpg')} alt="" width="1136" height="1408">
+    <img {...dogImg('bite')} loading="lazy" alt="" width="1136" height="1408">
     <form class="in" id="gate-form" novalidate>
-      <svg width="56" height="56" aria-hidden="true"><use href="#badge"/></svg>
+      <svg width="72" height="72" aria-hidden="true"><use href="#badge"/></svg>
       <h2 id="gate-h">The guard is on duty.</h2>
       <p id="gate-d">This site is for adults of legal drinking age. Tell us your date of birth and where you are.</p>
       <fieldset class="field dob">

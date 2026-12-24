@@ -137,8 +137,6 @@ nav.top ul a[aria-current="true"] { color: var(--gold-hi); box-shadow: 0 1px 0 v
 .menu div { position: absolute; right: 0; top: calc(100% + 10px); display: grid; min-width: 220px; background: var(--ink-2); border: 1px solid var(--gold) }
 .menu div a { padding: 14px 18px; color: var(--cream); text-decoration: none; letter-spacing: .14em; text-transform: uppercase; font-size: 13px }
 .menu div a + a { border-top: 1px solid var(--line) }
-.cue { position: absolute; right: max(40px, env(safe-area-inset-right, 0px)); bottom: 40px; z-index: 2; display: grid; justify-items: center; gap: 10px; font: 500 10px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); text-decoration: none; writing-mode: vertical-rl }
-.cue::after { content: ""; width: 1px; height: 56px; background: linear-gradient(var(--gold), transparent); animation: drip 2.4s ease-in-out infinite }
 @keyframes drip { 0% { transform: scaleY(0); transform-origin: top } 50% { transform: scaleY(1); transform-origin: top } 51% { transform-origin: bottom } 100% { transform: scaleY(0); transform-origin: bottom } }
 .quote { border-top: 1px solid var(--line); text-align: center }
 .quote .wrap { display: grid; justify-items: center; gap: 26px; padding-block: clamp(72px, 9vw, 120px) }
@@ -165,7 +163,6 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
 
 @media (max-width: 880px) {
   .menu { display: block }
-  .cue { display: none }
   .hero .bg { inset: 0 0 auto 0; height: min(80vw, 560px); background-position: 58% 25% }
   .hero .wrap { min-height: 0; padding-block: min(62vw, 430px) 52px }
   footer .grid { grid-template-columns: 1fr 1fr }
@@ -183,7 +180,7 @@ footer .legal { display: flex; justify-content: space-between; gap: 16px; flex-w
 
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero .bg, .ticker div, .cue::after, .pint i { animation: none }
+  .hero .bg, .ticker div, .pint i { animation: none }
 
   html { scroll-behavior: auto }
 }
@@ -455,9 +452,6 @@ nav.top ul a { text-transform: none; letter-spacing: 0; font-size: 13px }
 .big-num { font-family: var(--serif); font-size: clamp(56px, 7vw, 88px) !important; font-weight: 600; letter-spacing: -.04em; line-height: 1 !important; color: var(--beer) !important; margin: 0 0 auto !important }
 .big-num small { font-size: .4em; color: #f5f5f5 }
 .small-num { font-size: clamp(28px, 3vw, 36px) !important; color: #f5f5f5 !important; letter-spacing: -.02em }
-.p-statement { padding: clamp(96px, 12vw, 160px) 20px }
-.p-statement h2 { font-size: clamp(40px, 6vw, 80px); margin: 0 0 24px }
-.p-statement p { color: #a8a8a8; font-size: clamp(19px, 1.8vw, 24px); max-width: 30em; margin: 0 auto; line-height: 1.45 }
 .p-taste { padding: 40px 0 120px; text-align: left }
 .p-taste .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 64px; align-items: center }
 .p-glass { display: grid; place-items: center; min-height: 420px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--beer) 22%, transparent), transparent 60%) }
@@ -695,8 +689,8 @@ body { font-size: 17px; font-weight: 400; line-height: 1.6; letter-spacing: 0 }
 nav.top ul a { font-size: 16px; font-weight: 500 }
 .nav-cta { font-size: 16px; min-height: 44px; padding: 0 20px }
 /* H1 and the deliberate statements share the top of the scale */
-.hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.03em }
-.hero p.lead, .p-statement p, .pour-sec p { font-size: 20px; font-weight: 400; line-height: 1.5 }
+.hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.03em }
+.hero p.lead, .pour-sec p { font-size: 20px; font-weight: 400; line-height: 1.5 }
 .p-tag, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em }
 .quiz legend, .traits b, .foot-k, .card h3{ font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em }
 .eyebrow, .chips a, footer, footer ul a, .p-note, .legal { font-size: 14px; font-weight: 400 }
@@ -705,8 +699,8 @@ nav.top ul a { font-size: 16px; font-weight: 500 }
 @media (max-width: 680px) {
   body { font-size: 16px }
   .lockup svg { width: 30px; height: 30px }
-  .hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h, .p-statement h2 { font-size: 40px }
-  .hero p.lead, .p-statement p, .pour-sec p { font-size: 17px }
+  .hero h1, .p-hero h1, .doc h1, .quote blockquote, #pour-h { font-size: 40px }
+  .hero p.lead, .pour-sec p { font-size: 17px }
   .p-tag, .match-card h3, .p-taste h2, .p-pack h2 { font-size: 28px }
   .quiz legend, .traits b, .foot-k, .card h3{ font-size: 20px }
 }
@@ -839,8 +833,8 @@ footer .legal { align-items: baseline }
    The bottle keeps its own colour because the label carries the gold dog. */
 .p-can { height: var(--h); display: flex; align-items: flex-end; justify-content: center }
 .p-can .p-bottle { position: relative; z-index: 1; height: var(--h); width: calc(var(--h) * .3); object-fit: cover; mix-blend-mode: screen; filter: none }
-.p-can .shot { height: calc(var(--h) * .7); margin: 0 calc(var(--h) * -.04) calc(var(--h) * .053) calc(var(--h) * -.03) }
-.taste-bottle { height: 480px; width: auto; filter: none }
+.p-can .p-pour { height: calc(var(--h) * .58); width: auto; margin: 0 0 calc(var(--h) * .107) calc(var(--h) * -.01); filter: none }
+.taste-pour { height: 480px; width: auto; filter: none }
 .p-others .shot-sm { height: 220px; width: auto; margin-inline: auto; object-fit: contain; filter: none; mix-blend-mode: normal }
 .p-preview { margin: 16px 0 0; font-size: 14px; color: #a8a8a8 }
 .bar { display: block; height: 6px; margin-top: 12px; border-radius: 3px; background: linear-gradient(#f5f5f5, #f5f5f5) 0 / calc(var(--v) * 100%) 100% no-repeat #2a2a2a }
@@ -857,3 +851,60 @@ footer .legal { align-items: baseline }
 .faq details p { margin: 0 0 22px; color: #a8a8a8; max-width: 40em }
 .faq details a { color: #f5f5f5 }
 @media (max-width: 680px) { #faq-h { font-size: 28px; margin-bottom: 24px } .faq summary { font-size: 18px } }
+
+/* Design review, 24 Dec 2026: larger text, bigger tap targets, one crown cap logo and less repetition. */
+:root { --muted: #c4c4c4 }
+.light { --muted: #4a4a4a }
+.eyebrow, .path-who, .traits span, .p-specs dt, .tile-persona, .tile-line, .pnav-links a:not(.pill), footer ul a, footer .tag, footer .legal { font-size: 16px }
+.small, .foot-beers small, footer h3, .quote cite, .m-beer small, .menu .m-k, .dd-panel .dd-k, .dd-panel small { font-size: 14px }
+.dd-panel .dd-col a { font-size: 16px }
+.eyebrow, footer h3, .quote cite, .path-who, .tile-persona { letter-spacing: .04em }
+.sec { padding-block: clamp(64px, 7vw, 96px) }
+.lockup svg { width: 44px; height: 44px }
+.lockup b { letter-spacing: .12em }
+footer ul { gap: 0 }
+footer ul a { min-height: 44px; display: inline-flex; align-items: center }
+footer .foot-beers a { display: grid; align-content: center; padding-block: 8px; line-height: 1.35 }
+footer .foot-beers li:first-child a { padding-top: 0 }
+footer .legal-links a, footer .legal-links button.link { min-height: 44px; display: inline-flex; align-items: center }
+.chips a, .doc .back { min-height: 44px }
+.doc .back { display: inline-flex; align-items: center }
+.vtoggle { width: 48px; height: 48px }
+.vblock figcaption { text-align: left; right: auto; padding: 6px 12px; border-radius: 980px; background: rgba(10, 10, 10, .72); color: #f5f5f5 }
+/* The header offset was counted twice, so menu links stopped short of their section. */
+html { scroll-padding-top: 0 }
+section { scroll-margin-top: 0 }
+.p-hero, .p-taste, .p-specs { scroll-margin-top: 57px }
+.quote blockquote i { display: block }
+.match-card img { border-radius: 18px }
+.trade .wrap { grid-template-columns: 1fr }
+/* Taste map: the white dot is the true value and the dog photo only names it. Phones get bars instead. */
+.chart text { font-size: 14px }
+.chart .lbl { font-size: 16px; letter-spacing: 0 }
+.taste-list { display: none }
+@media (max-width: 680px) {
+  .lockup svg { width: 40px; height: 40px }
+  .map .chart, .map .map-key { display: none }
+  .taste-list { display: grid; gap: 28px; list-style: none; margin: 0; padding: 0 }
+  .taste-list li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; color: var(--muted) }
+  .taste-list h3 { margin: 0; font-size: 20px; color: var(--cream) }
+  .taste-list p { margin: 0; text-align: right }
+  .taste-list b { color: var(--cream) }
+}
+/* Age gate: labels and borders that older eyes can read. */
+.gate .field label, .gate .dob legend, .gate .dob-row span { font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--cream) }
+.gate input, .gate select { min-height: 52px; font-size: 18px; border-color: #7a7a7a }
+.gate .dob-row input::placeholder { color: #8a8a8a }
+@media (min-width: 761px) and (max-width: 880px) { .hero .wrap { padding-top: 500px } }
+@media (max-width: 760px) {
+  .p-taste .p-glass { order: 2 }
+  .p-others { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .p-others a { padding: 12px }
+}
+.lost { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center }
+.lost h1 { margin: 8px 0 0; font-size: 40px }
+.lost p { margin: 0 0 12px; color: var(--muted) }
+.chips b, .quiz legend span { font-size: 14px }
+.doc .back { font-size: 16px }
+@media (max-width: 680px) { .lockup { min-height: 44px } }
+.p-specs dl div:last-child:nth-child(odd) { grid-column: 1 / -1 }

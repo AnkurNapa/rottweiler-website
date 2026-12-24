@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset } from '../data/site.js';
+---
+<Base title="Page not found · Rottweiler" description="This page is not here." gate={false}>
+  <main class="lost">
+    <svg width="120" height="120" aria-hidden="true"><use href="#badge"/></svg>
+    <h1>Wrong gate.</h1>
+    <p>This page is not here.</p>
+    <a class="btn solid" href={asset('')}>Back to the pack</a>
+  </main>
+</Base>
